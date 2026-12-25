@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SubscribeForm } from '@/features/newsletter/components/SubscribeForm';
-import { Logo } from './Logo';
+import { LargeLogo } from './Logo';
 import { FOOTER_LINKS } from './navigation';
 
 export function Footer() {
@@ -17,7 +17,7 @@ export function Footer() {
       </div>
       <div className="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Logo />
+          <LargeLogo />
           <p className="mt-4 max-w-xs leading-6 text-muted">
             One shop for products from many sellers, with one cart and one checkout.
           </p>
