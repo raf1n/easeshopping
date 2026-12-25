@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { TextArea, TextField } from '@/components/ui/Field';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import { Query } from '@/components/ui/Query';
 import { formValues } from '@/lib/formValues';
 import { notify } from '@/lib/notify';

@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useState } from 'react';
-import toast from 'react-hot-toast';
-import { canUploadImages, MAX_IMAGE_MB, uploadImage } from '@/lib/uploadImage';
-import { Picture } from './Picture';
+import { useId } from 'react';
+import { Picture } from '@/components/ui/Picture';
+import { notify } from '@/lib/notify';
+import { ACCEPTED_IMAGES, MAX_IMAGE_MB, useUploadImageMutation } from '../uploadsApi';
 
 interface ImageFieldProps {
   label: string;
@@ -13,19 +13,11 @@ interface ImageFieldProps {
 
 export function ImageField({ label, value, onChange }: ImageFieldProps) {
   const id = useId();
-  const [isUploading, setIsUploading] = useState(false);
-  if (!canUploadImages) return null;
+  const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
 
   const upload = async (file?: File) => {
     if (!file) return;
-    setIsUploading(true);
-    try {
-      onChange(await uploadImage(file));
-    } catch (error) {
-      toast.error((error as Error).message);
-    } finally {
-      setIsUploading(false);
-    }
+    await notify(uploadImage(file).unwrap().then(onChange));
   };
 
   return (
@@ -39,7 +31,7 @@ export function ImageField({ label, value, onChange }: ImageFieldProps) {
           <input
             id={id}
             type="file"
-            accept="image/*"
+            accept={ACCEPTED_IMAGES}
             disabled={isUploading}
             onChange={(event) => upload(event.target.files?.[0])}
             className="peer sr-only"
