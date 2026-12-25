@@ -23,7 +23,7 @@ export function ChangePasswordForm() {
     <form onSubmit={save} className="max-w-md space-y-5">
       <TextField label="Current password" name="currentPassword" type="password" autoComplete="current-password" required />
       <NewPasswordField name="newPassword" label="New password" />
-      <Button type="submit" disabled={isLoading}>
+      <Button type="submit" variant="brand" disabled={isLoading}>
         Change password
       </Button>
     </form>

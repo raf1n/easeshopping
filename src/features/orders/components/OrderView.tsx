@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { FiArrowLeft } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { Query } from '@/components/ui/Query';
@@ -10,6 +11,7 @@ import { formatDate, formatMoney } from '@/lib/format';
 import type { OrderDetails, OrderedProduct } from '@/types/api';
 import { canReview, PAYMENT_METHOD_LABELS } from '../orderLabels';
 import { useGetOrderQuery } from '../ordersApi';
+import { OrderProgress } from './OrderProgress';
 import { OrderStatusBadge } from './OrderStatusBadge';
 
 export function OrderView({ slug }: { slug: string }) {
@@ -24,8 +26,14 @@ function Order({ order }: { order: OrderDetails }) {
     <article className="space-y-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="display text-2xl">Order from {formatDate(order.createdAt)}</h2>
-          <p className="break-all text-muted">Number: {order.slug}</p>
+          <Link
+            href="/account/orders"
+            className="mb-3 inline-flex items-center gap-2 text-muted hover:text-ink print:hidden"
+          >
+            <FiArrowLeft aria-hidden /> All orders
+          </Link>
+          <h1 className="display text-3xl md:text-4xl">Order from {formatDate(order.createdAt)}</h1>
+          <p className="mt-1 break-all text-muted">Number: {order.slug}</p>
         </div>
         <div className="flex items-center gap-5">
           <OrderStatusBadge status={order.orderStatus} />
@@ -35,14 +43,16 @@ function Order({ order }: { order: OrderDetails }) {
         </div>
       </header>
 
+      <OrderProgress status={order.orderStatus} />
+
       <div className="grid gap-6 rounded-2xl bg-surface p-6 sm:grid-cols-2">
         <section>
-          <h3 className="mb-2 font-semibold">Delivery address</h3>
+          <h2 className="mb-2 font-semibold">Delivery address</h2>
           <p>{address.address}</p>
           <p>{[address.city, address.state, address.country].filter(Boolean).join(', ')}</p>
         </section>
         <section>
-          <h3 className="mb-2 font-semibold">Payment</h3>
+          <h2 className="mb-2 font-semibold">Payment</h2>
           <p>{PAYMENT_METHOD_LABELS[order.paymentMethod]}</p>
           <p>{order.paymentStatus === 'success' ? 'Paid' : 'Not paid yet'}</p>
         </section>
