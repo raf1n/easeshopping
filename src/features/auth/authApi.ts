@@ -1,10 +1,14 @@
 import { baseApi } from '@/store/baseApi';
-import type { LoginResponse, Message, Tokens } from '@/types/api';
-import { sessionEnded, sessionStarted, tokensRenewed } from './sessionSlice';
+import type { LoginResponse, Message, Tokens, VerifiedEmail } from '@/types/api';
+import { selectUser, sessionEnded, sessionStarted, tokensRenewed, type Session, type SessionState } from './sessionSlice';
 
 interface Credentials {
   email: string;
   password: string;
+}
+
+function toSession({ accessToken, refreshToken, slug, email, fullName, role, avatar }: LoginResponse): Session {
+  return { accessToken, refreshToken, user: { slug, email, fullName, role, avatar } };
 }
 
 const authApi = baseApi.injectEndpoints({
@@ -12,8 +16,16 @@ const authApi = baseApi.injectEndpoints({
     register: build.mutation<Message, Credentials & { fullName: string }>({
       query: (body) => ({ url: '/auth/register', method: 'POST', body }),
     }),
-    verifyEmail: build.mutation<Message, { token: string }>({
+    verifyEmail: build.mutation<VerifiedEmail, { token: string }>({
       query: (body) => ({ url: '/auth/verify-email', method: 'POST', body }),
+      onQueryStarted: async (_body, { dispatch, getState, queryFulfilled }) => {
+        const response = await queryFulfilled.catch(() => null);
+        if (!response?.data.session) return;
+        const replacesUser = selectUser(getState() as unknown as { session: SessionState }) !== null;
+        dispatch(sessionStarted(toSession(response.data.session)));
+        // The cart and orders in memory belong to the account that was signed in before.
+        if (replacesUser) dispatch(baseApi.util.resetApiState());
+      },
     }),
     resendVerification: build.mutation<Message, { email: string }>({
       query: (body) => ({ url: '/auth/resend-verification', method: 'POST', body }),
@@ -22,9 +34,7 @@ const authApi = baseApi.injectEndpoints({
       query: (body) => ({ url: '/auth/login', method: 'POST', body }),
       onQueryStarted: async (_credentials, { dispatch, queryFulfilled }) => {
         const response = await queryFulfilled.catch(() => null);
-        if (!response) return;
-        const { accessToken, refreshToken, slug, email, fullName, role, avatar } = response.data;
-        dispatch(sessionStarted({ accessToken, refreshToken, user: { slug, email, fullName, role, avatar } }));
+        if (response) dispatch(sessionStarted(toSession(response.data)));
       },
     }),
     logout: build.mutation<Message, { refreshToken: string }>({

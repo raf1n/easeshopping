@@ -13,7 +13,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Creates a customer. They can log in after opening the emailed link. */
+        /** Creates a customer. The emailed link confirms their address and signs them in. */
         post: operations["auth_register"];
         delete?: never;
         options?: never;
@@ -2023,10 +2023,6 @@ export interface components {
             /** @description The `token` in the emailed link. */
             token: string;
         };
-        LoginDto: {
-            email: string;
-            password: string;
-        };
         UserAddress: {
             country?: string;
             state?: string;
@@ -2047,6 +2043,15 @@ export interface components {
             accessToken: string;
             /** @description Gets the next pair of tokens from `/auth/refresh`. Works once. */
             refreshToken: string;
+        };
+        VerifyEmailResponse: {
+            message: string;
+            /** @description Signs the customer in. Left out for staff and for accounts that are not active. */
+            session?: components["schemas"]["LoginResponse"];
+        };
+        LoginDto: {
+            email: string;
+            password: string;
         };
         RefreshTokenDto: {
             refreshToken: string;
@@ -3786,7 +3791,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MessageResponse"];
+                    "application/json": components["schemas"]["VerifyEmailResponse"];
                 };
             };
         };
