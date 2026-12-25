@@ -28,10 +28,91 @@
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
   }
+
+  input[type='number'] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button {
+      display: none;
+    }
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    @apply size-4 cursor-pointer appearance-none bg-muted;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  }
+
+  select {
+    @apply content-center items-center appearance-none truncate pr-10;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2363635d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 0.875rem center;
+  }
+
+  /* The list of a select in the shop's own style. Browsers that do not know this yet show their own list. */
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      @apply mt-1.5 max-h-80 rounded-xl border-0 bg-white p-1.5 text-base text-ink shadow-menu;
+      min-width: anchor-size(width);
+    }
+
+    option {
+      @apply rounded-lg px-3 py-2;
+
+      &:hover,
+      &:focus-visible {
+        @apply bg-surface outline-none;
+      }
+
+      &:checked {
+        @apply font-semibold;
+      }
+
+      &:disabled {
+        @apply text-muted;
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+      }
+    }
+  }
 }
 
 @utility shell {
   @apply mx-auto w-full max-w-[1216px] px-4 md:px-6;
+}
+
+/** The search, filter and sort fields. Filled instead of outlined, and a little darker while typing. */
+@utility control {
+  @apply rounded-lg bg-surface transition-colors hover:bg-line/60;
+
+  &:has(input:focus),
+  &:focus-visible {
+    background-color: var(--color-line);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--color-muted);
+    outline-offset: -1px;
+  }
+}
+
+@utility checkbox {
+  @apply size-5 shrink-0 cursor-pointer appearance-none rounded-md border border-line bg-white transition-colors hover:border-ink checked:border-ink checked:bg-ink;
+
+  &:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E");
+  }
 }
 
 /** Headings and prices. The narrower cut of the same font. */

@@ -31,9 +31,8 @@ export function FilterPanel({ filters, onChange, onClear }: FilterPanelProps) {
       <form key={`${filters.min}-${filters.max}`} onSubmit={applyPrices}>
         <fieldset>
           <legend className="mb-3 font-semibold">Price</legend>
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex gap-2">
             <PriceInput name="min" label="Lowest price" value={filters.min} />
-            <span aria-hidden>–</span>
             <PriceInput name="max" label="Highest price" value={filters.max} />
           </div>
           <Button type="submit" variant="outline" className="mt-3 w-full">
@@ -56,16 +55,21 @@ export function FilterPanel({ filters, onChange, onClear }: FilterPanelProps) {
 
 function PriceInput({ name, label, value }: { name: string; label: string; value?: number }) {
   return (
-    <input
-      type="number"
-      name={name}
-      min={0}
-      step="any"
-      aria-label={label}
-      placeholder={name === 'min' ? 'From' : 'To'}
-      defaultValue={value}
-      className="h-10 w-full min-w-0 rounded-lg border border-line px-3 text-base"
-    />
+    <label className="control flex h-11 min-w-0 flex-1 cursor-text items-center gap-1.5 px-3">
+      <span aria-hidden className="text-muted">
+        ৳
+      </span>
+      <input
+        type="number"
+        name={name}
+        min={0}
+        step="any"
+        aria-label={label}
+        placeholder={name === 'min' ? 'From' : 'To'}
+        defaultValue={value}
+        className="w-full min-w-0 bg-transparent outline-none"
+      />
+    </label>
   );
 }
 
@@ -88,7 +92,7 @@ function CheckList({ title, options, selected, onToggle }: CheckListProps) {
                 type="checkbox"
                 checked={selected.includes(value)}
                 onChange={() => onToggle(value)}
-                className="size-4 accent-ink"
+                className="checkbox"
               />
               {label}
             </label>

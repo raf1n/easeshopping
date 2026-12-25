@@ -1,5 +1,6 @@
 'use client';
 
+import { FiChevronDown, FiSliders } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { Query } from '@/components/ui/Query';
@@ -25,8 +26,11 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[230px_1fr] lg:gap-12">
-      <details className="rounded-xl border border-line lg:hidden">
-        <summary className="p-4 font-semibold">Filters</summary>
+      <details className="group rounded-xl border border-line lg:hidden">
+        <summary className="flex list-none items-center gap-3 p-4 font-semibold [&::-webkit-details-marker]:hidden">
+          <FiSliders aria-hidden /> Filters
+          <FiChevronDown aria-hidden className="ml-auto text-muted transition-transform group-open:rotate-180" />
+        </summary>
         {panel}
       </details>
       <aside aria-label="Filters" className="hidden lg:block">
@@ -40,7 +44,7 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
             aria-label="Sort by"
             value={filters.sort}
             onChange={(event) => onChange({ sort: event.target.value as Sort })}
-            className="h-11 rounded-lg border border-line bg-white px-3"
+            className="control h-11 pl-4 font-medium"
           >
             {Object.entries(SORTS).map(([value, { label }]) => (
               <option key={value} value={value}>

@@ -43,7 +43,7 @@ export function SelectField({ label, hint, className = '', ...props }: FieldProp
   const id = useId();
   return (
     <Labelled id={id} label={label} hint={hint} required={props.required}>
-      <select id={id} className={`${CONTROL} h-12 ${className}`} {...props} />
+      <select id={id} className={`${CONTROL} h-12 pr-10 ${className}`} {...props} />
     </Labelled>
   );
 }

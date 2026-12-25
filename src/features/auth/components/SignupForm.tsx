@@ -37,7 +37,7 @@ export function SignupForm() {
       <TextField label="Email" name="email" type="email" autoComplete="email" required />
       <NewPasswordField />
       <label className="flex items-start gap-3">
-        <input type="checkbox" required className="mt-1 size-4 accent-ink" />
+        <input type="checkbox" required className="checkbox mt-0.5" />
         <span>
           I agree to the{' '}
           <Link href="/terms" className="underline">
