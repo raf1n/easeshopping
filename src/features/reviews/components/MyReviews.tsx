@@ -1,0 +1,50 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { Pagination } from '@/components/ui/Pagination';
+import { Query } from '@/components/ui/Query';
+import { Stars } from '@/components/ui/Stars';
+import { Empty } from '@/components/ui/Status';
+import { formatDate } from '@/lib/format';
+import { useGetMyReviewsQuery } from '../reviewsApi';
+
+const REVIEWS_PER_PAGE = 10;
+
+export function MyReviews({ userSlug }: { userSlug: string }) {
+  const [page, setPage] = useState(0);
+  const reviews = useGetMyReviewsQuery({ userSlug, page, limit: REVIEWS_PER_PAGE });
+
+  return (
+    <Query of={reviews}>
+      {({ items, total }) =>
+        items.length === 0 ? (
+          <Empty title="You have not written a review yet">
+            <p className="text-muted">You can review a product after it is delivered, from the order’s page.</p>
+          </Empty>
+        ) : (
+          <>
+            <ul className="space-y-4">
+              {items.map(({ slug, reviewProducts, rating, message, createdAt, status }) => (
+                <li key={slug} className="space-y-2 bg-surface p-5 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link href={`/products/${reviewProducts.slug}`} className="font-semibold hover:underline">
+                      {reviewProducts.productName}
+                    </Link>
+                    <Stars rating={rating} />
+                  </div>
+                  <p className="leading-6 break-words">{message}</p>
+                  <p className="text-xs text-muted">
+                    {formatDate(createdAt)}
+                    {status === 'inactive' && ', not shown in the shop'}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <Pagination page={page} pageSize={REVIEWS_PER_PAGE} total={total} onChange={setPage} />
+          </>
+        )
+      }
+    </Query>
+  );
+}
