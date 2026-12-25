@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={anek.variable}>
-      <body>
+      {/* Browser extensions add attributes to the body before React starts. This ignores them on this tag only. */}
+      <body suppressHydrationWarning>
         <StoreProvider>
           <Header />
           <main className="min-h-[60vh]">{children}</main>
