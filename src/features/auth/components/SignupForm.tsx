@@ -24,7 +24,7 @@ export function SignupForm() {
     return (
       <div role="status" className="space-y-4 text-lg">
         <p>
-          We sent a link to <strong>{sentTo}</strong>. Open it to confirm your email address, and then log in.
+          We sent a link to <strong>{sentTo}</strong>. Open it to confirm your email address and start shopping.
         </p>
         <ResendVerification email={sentTo} />
       </div>
