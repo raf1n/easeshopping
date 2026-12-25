@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { FiHeart } from 'react-icons/fi';
+import { SearchForm } from '@/features/search/components/SearchForm';
 import { useWishlist } from '@/features/wishlist/useWishlist';
 import { countProducts } from '@/lib/format';
 import { BrowseMenu } from './BrowseMenu';
@@ -9,7 +10,6 @@ import { CartMenu } from './CartMenu';
 import { CountBadge } from './CountBadge';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
-import { SearchForm } from './SearchForm';
 import { UserMenu } from './UserMenu';
 
 export function Header() {
