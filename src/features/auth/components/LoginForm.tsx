@@ -37,7 +37,7 @@ export function LoginForm() {
       <TextField label="Email" name="email" type="email" autoComplete="email" required />
       <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
       {problem && (
-        <div role="alert" className="space-y-2 text-sm text-danger">
+        <div role="alert" className="space-y-2 text-danger">
           <p>{problem}</p>
           {problem.startsWith('Confirm your email') && <ResendVerification email={email} />}
         </div>
@@ -45,8 +45,8 @@ export function LoginForm() {
       <Button type="submit" disabled={isLoading} className="h-12 w-full">
         Log in
       </Button>
-      <div className="flex justify-between text-sm">
-        <Link href="/forgot-password" className="hover:underline">
+      <div className="flex justify-between">
+        <Link href="/forgot-password" className="text-muted hover:text-ink hover:underline">
           Forgot your password?
         </Link>
         <Link href="/signup" className="font-semibold hover:underline">

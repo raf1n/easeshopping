@@ -19,7 +19,7 @@ export function ForgotPasswordForm() {
 
   if (isSent) {
     return (
-      <p role="status" className="text-center leading-7">
+      <p role="status" className="text-lg">
         If there is an account with this email address, we sent it a link. The link works for one hour.
       </p>
     );

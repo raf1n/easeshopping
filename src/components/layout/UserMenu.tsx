@@ -21,7 +21,7 @@ export function UserMenu() {
 
   if (!user) {
     return (
-      <Link href="/login" className="flex items-center gap-2 text-sm font-semibold hover:underline">
+      <Link href="/login" className="flex items-center gap-2 font-medium hover:underline">
         <FiUser size={21} aria-hidden />
         <span className="max-sm:sr-only">Log in</span>
       </Link>
@@ -33,13 +33,13 @@ export function UserMenu() {
       label="Your account"
       trigger={<FiUser size={22} aria-hidden />}
       triggerClassName="block py-2"
-      menuClassName="right-0 w-56 border-t-3 border-brand p-5"
+      menuClassName="right-0 mt-3 w-60 rounded-2xl p-5"
     >
-      <p className="mb-3 truncate text-sm text-muted">Hi, {user.fullName || user.email}</p>
-      <ul className="space-y-3 text-sm">
+      <p className="mb-3 truncate text-sm text-muted">{user.fullName || user.email}</p>
+      <ul className="space-y-3">
         {LINKS.map(({ label, href }) => (
           <li key={href}>
-            <Link href={href} className="hover:font-semibold">
+            <Link href={href} className="hover:underline">
               {label}
             </Link>
           </li>
@@ -51,7 +51,7 @@ export function UserMenu() {
           await logOut();
           router.push('/');
         }}
-        className="mt-4 w-full border-t border-line pt-3 text-left text-sm font-semibold"
+        className="mt-4 w-full border-t border-line pt-3 text-left font-medium"
       >
         Log out
       </button>

@@ -7,7 +7,7 @@ export interface Crumb {
 
 export function Breadcrumbs({ trail = [], current }: { trail?: Crumb[]; current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="py-4 text-[13px]">
+    <nav aria-label="Breadcrumb" className="py-5 text-sm">
       <ol className="flex flex-wrap gap-2">
         {[{ label: 'Home', href: '/' }, ...trail].map(({ label, href }) => (
           <li key={href} className="flex gap-2 text-muted">
@@ -27,11 +27,9 @@ export function Breadcrumbs({ trail = [], current }: { trail?: Crumb[]; current:
 
 export function PageHeader({ title, trail }: { title: string; trail?: Crumb[] }) {
   return (
-    <div className="mb-8 bg-cream">
-      <div className="shell pb-8">
-        <Breadcrumbs trail={trail} current={title} />
-        <h1 className="text-center text-3xl font-semibold">{title}</h1>
-      </div>
+    <div className="shell mb-8">
+      <Breadcrumbs trail={trail} current={title} />
+      <h1 className="display text-4xl md:text-5xl">{title}</h1>
     </div>
   );
 }

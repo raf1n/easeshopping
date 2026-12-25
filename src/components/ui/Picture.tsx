@@ -1,4 +1,5 @@
 import Image, { type ImageProps } from 'next/image';
+import { SITE_URL } from '@/lib/config';
 import { IMAGE_HOSTS } from '@/lib/imageHosts';
 
 type PictureProps = Omit<ImageProps, 'src'> & { src: string | null | undefined };
@@ -8,7 +9,8 @@ export function Picture({ src, alt, className = '', ...props }: PictureProps) {
   if (!src || !/^(https:\/\/|http:\/\/|\/)/.test(src)) {
     return <span aria-hidden className={`absolute inset-0 bg-line ${className}`} />;
   }
-  return <Image src={src} alt={alt} unoptimized={!isResizable(src)} className={className} {...props} />;
+  const address = src.startsWith(`${SITE_URL}/`) ? src.slice(SITE_URL.length) : src;
+  return <Image src={address} alt={alt} unoptimized={!isResizable(address)} className={className} {...props} />;
 }
 
 function isResizable(src: string): boolean {

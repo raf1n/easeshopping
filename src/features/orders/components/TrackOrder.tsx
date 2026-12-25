@@ -31,7 +31,7 @@ export function TrackOrder() {
   };
 
   return (
-    <form onSubmit={track} className="mx-auto max-w-xl space-y-5 bg-white p-8">
+    <form onSubmit={track} className="max-w-md space-y-5">
       <TextField
         label="Order number"
         name="orderNumber"
@@ -39,7 +39,7 @@ export function TrackOrder() {
         required
       />
       {problem && (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-medium text-danger">
           {problem}
         </p>
       )}

@@ -35,7 +35,7 @@ function Application({ user }: { user: SessionUser }) {
         return (
           <>
             {current?.status === 'rejected' && (
-              <p role="status" className="mb-6 bg-cream p-5">
+              <p role="status" className="mb-8 max-w-3xl rounded-xl bg-surface p-5">
                 We could not accept your last application. You can change it and apply again.
               </p>
             )}
@@ -60,9 +60,9 @@ function ApplicationForm({ user }: { user: SessionUser }) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-10 bg-white p-6 sm:p-10">
+    <form onSubmit={submit} className="max-w-3xl space-y-12">
       <section>
-        <h2 className="mb-5 text-xl font-semibold">About you</h2>
+        <h2 className="mb-5 display text-2xl">About you</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField label="Name" name="fullName" defaultValue={user.fullName} autoComplete="name" maxLength={100} required />
           <TextField label="Phone" name="phone" type="tel" autoComplete="tel" maxLength={50} required />
@@ -77,7 +77,7 @@ function ApplicationForm({ user }: { user: SessionUser }) {
         </div>
       </section>
       <section>
-        <h2 className="mb-5 text-xl font-semibold">About the shop</h2>
+        <h2 className="mb-5 display text-2xl">About the shop</h2>
         <div className="grid gap-5">
           <TextField label="Shop name" name="shopName" maxLength={100} required />
           <TextArea label="Shop address" name="shopAddress" rows={2} maxLength={300} required />
@@ -85,7 +85,7 @@ function ApplicationForm({ user }: { user: SessionUser }) {
           <ImageField label="Cover picture" value={cover} onChange={setCover} />
         </div>
       </section>
-      <Button type="submit" disabled={isLoading} className="h-12 w-full sm:w-auto">
+      <Button type="submit" variant="brand" disabled={isLoading} className="h-12 w-full sm:w-auto">
         Send application
       </Button>
     </form>

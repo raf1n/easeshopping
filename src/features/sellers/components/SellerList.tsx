@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { Avatar } from '@/components/ui/Avatar';
 import { ButtonLink } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { Picture } from '@/components/ui/Picture';
 import { Query } from '@/components/ui/Query';
-import { Stars } from '@/components/ui/Stars';
+import { Rating } from '@/components/ui/Stars';
 import { Empty } from '@/components/ui/Status';
 import { PAGE_SIZE } from '@/lib/config';
 import { useGetSellersQuery } from '../sellersApi';
@@ -24,24 +25,24 @@ export function SellerList() {
           <>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {items.map(({ slug, shop, fullName }) => (
-                <li key={slug} className="overflow-hidden bg-white shadow-card">
-                  <div className="relative h-28 bg-brand">
+                <li key={slug} className="overflow-hidden rounded-2xl border border-line">
+                  <div className="relative h-32 bg-surface">
                     {shop?.shopCover && <Picture src={shop.shopCover} alt="" fill sizes="400px" className="object-cover" />}
                   </div>
                   <div className="p-6">
-                    <span className="relative -mt-16 mb-4 block size-20 overflow-hidden rounded-full border-4 border-white bg-white">
-                      <Picture src={shop?.shopLogo} alt="" fill sizes="80px" className="object-cover" />
-                    </span>
-                    <h2 className="text-xl font-semibold">
+                    <Avatar
+                      src={shop?.shopLogo}
+                      name={shop?.shopName || fullName}
+                      className="-mt-16 mb-4 size-20 rounded-xl border-4 border-white"
+                    />
+                    <h2 className="display text-2xl">
                       <Link href={`/sellers/${slug}`} className="hover:underline">
                         {shop?.shopName || fullName}
                       </Link>
                     </h2>
-                    <p className="my-2">
-                      <Stars rating={shop?.rating ?? 0} />
-                    </p>
-                    <p className="mb-5 line-clamp-1 text-sm text-muted">{shop?.shopAddress}</p>
-                    <ButtonLink href={`/sellers/${slug}`}>Visit shop</ButtonLink>
+                    <Rating value={shop?.rating ?? 0} />
+                    <p className="mt-1 mb-5 line-clamp-1 text-muted">{shop?.shopAddress}</p>
+                    <ButtonLink href={`/sellers/${slug}`} variant="outline">Visit shop</ButtonLink>
                   </div>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Anek_Bangla } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { Footer } from '@/components/layout/Footer';
@@ -8,7 +8,8 @@ import { SITE_URL } from '@/lib/config';
 import { StoreProvider } from '@/store/StoreProvider';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+/** Drawn for Bangla and Latin together, so that the taka sign belongs to the font. */
+const anek = Anek_Bangla({ subsets: ['latin', 'bengali'], axes: ['wdth'], variable: '--font-anek' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,13 +20,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body>
+    <html lang="en" className={anek.variable}>
+      {/* Browser extensions add attributes to the body before React starts. This ignores them on this tag only. */}
+      <body suppressHydrationWarning>
         <StoreProvider>
           <Header />
           <main className="min-h-[60vh]">{children}</main>
           <Footer />
-          <Toaster />
+          <Toaster containerStyle={{ top: 84 }} toastOptions={{ style: { background: 'var(--color-ink)', color: 'white' } }} />
         </StoreProvider>
       </body>
     </html>

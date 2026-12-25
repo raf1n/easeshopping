@@ -16,11 +16,11 @@ interface ResultPageProps {
 export function ResultPage({ tone, title, text, link, children }: ResultPageProps) {
   const Icon = ICONS[tone];
   return (
-    <div className="shell py-20">
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-5 bg-white p-10 text-center">
-        <Icon size={52} aria-hidden className={tone === 'bad' ? 'text-danger' : 'text-brand'} />
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        <p className="leading-7 text-muted">{text}</p>
+    <div className="shell py-12 md:py-20">
+      <div className="mx-auto flex max-w-xl flex-col items-start gap-5">
+        <Icon size={36} aria-hidden className={tone === 'bad' ? 'text-danger' : 'text-ink'} />
+        <h1 className="display text-4xl md:text-5xl">{title}</h1>
+        <p className="text-lg text-muted">{text}</p>
         <ButtonLink href={link.href}>{link.label}</ButtonLink>
         {children}
       </div>

@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { TextArea, TextField } from '@/components/ui/Field';
 import { Pagination } from '@/components/ui/Pagination';
-import { Picture } from '@/components/ui/Picture';
 import { Query } from '@/components/ui/Query';
 import type { SessionUser } from '@/features/auth/sessionSlice';
 import { useUser } from '@/features/auth/useUser';
@@ -25,21 +25,19 @@ export function BlogComments({ blogSlug }: { blogSlug: string }) {
 
   return (
     <section className="space-y-6">
-      <h2 className="text-2xl font-semibold">Comments</h2>
+      <h2 className="display text-3xl">Comments</h2>
       <Query of={comments}>
         {({ items, total }) => (
           <>
-            {items.length === 0 && <p className="bg-white p-6 text-muted">No comments yet.</p>}
-            <ul className="space-y-3">
+            {items.length === 0 && <p className="text-lg text-muted">No comments yet</p>}
+            <ul className="divide-y divide-line">
               {items.map(({ slug, name, avatar, comment, createdAt }) => (
-                <li key={slug} className="flex gap-4 bg-white p-6">
-                  <span className="relative size-11 shrink-0 overflow-hidden rounded-full">
-                    <Picture src={avatar} alt="" fill sizes="44px" className="object-cover" />
-                  </span>
+                <li key={slug} className="flex gap-4 py-6 first:pt-0">
+                  <Avatar src={avatar} name={name} />
                   <div className="min-w-0">
                     <p className="font-medium">{name}</p>
-                    <p className="mb-2 text-xs text-muted">{formatDate(createdAt)}</p>
-                    <p className="leading-7 break-words">{comment}</p>
+                    <p className="mb-2 text-sm text-muted">{formatDate(createdAt)}</p>
+                    <p className="leading-relaxed break-words">{comment}</p>
                   </div>
                 </li>
               ))}
@@ -74,7 +72,7 @@ function CommentForm({ blogSlug, user }: { blogSlug: string; user: SessionUser }
   };
 
   return (
-    <form onSubmit={submit} className="space-y-4 bg-white p-6">
+    <form onSubmit={submit} className="max-w-xl space-y-4">
       <TextField label="Name" name="name" defaultValue={user.fullName} maxLength={100} required />
       <TextArea label="Comment" name="comment" maxLength={2000} required />
       <Button type="submit" disabled={isLoading}>

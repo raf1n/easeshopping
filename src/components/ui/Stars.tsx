@@ -11,11 +11,22 @@ export function Stars({ rating, size = 16 }: { rating: number; size?: number }) 
   );
 }
 
+/** One star and the number. Products that nobody has reviewed yet show nothing. */
+export function Rating({ value }: { value: number }) {
+  if (value <= 0) return null;
+  return (
+    <span role="img" aria-label={`${value.toFixed(1)} out of 5 stars`} className="inline-flex items-center gap-1 text-sm tabular-nums">
+      <FaStar size={13} className="text-[#ffa800]" />
+      {value.toFixed(1)}
+    </span>
+  );
+}
+
 /** A form field with the values 1 to 5. */
 export function StarsInput({ name }: { name: string }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-[13px] text-muted">Your rating *</legend>
+      <legend className="mb-2 text-sm text-muted">Your rating *</legend>
       <div className="flex flex-row-reverse justify-end text-line">
         {[5, 4, 3, 2, 1].map((star) => (
           <label

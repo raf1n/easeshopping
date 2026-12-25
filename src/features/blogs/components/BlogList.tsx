@@ -27,14 +27,14 @@ export function BlogList() {
 
   return (
     <>
-      <ul className="mb-8 flex flex-wrap gap-3">
+      <ul className="mb-8 flex flex-wrap gap-1">
         {[{ slug: undefined, name: 'All' }, ...categories].map(({ slug, name }) => (
           <li key={name}>
             <button
               type="button"
               aria-pressed={slug === categorySlug}
               onClick={() => open(slug, 0)}
-              className="border border-line bg-white px-4 py-2 text-sm aria-pressed:border-brand aria-pressed:bg-brand"
+              className="rounded-lg px-4 py-2 font-medium text-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink"
             >
               {name}
             </button>
@@ -47,7 +47,7 @@ export function BlogList() {
             <Empty title="There are no posts here yet" />
           ) : (
             <>
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
                 {items.map((blog) => (
                   <li key={blog.slug}>
                     <BlogCard blog={blog} />

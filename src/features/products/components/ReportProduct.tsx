@@ -28,7 +28,7 @@ export function ReportProduct({ productSlug }: { productSlug: string }) {
       <button
         type="button"
         onClick={() => (user ? setIsOpen(true) : askToLogIn('Log in to report a product'))}
-        className="inline-flex items-center gap-2 text-[13px] font-semibold text-danger"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink hover:underline"
       >
         <FaFlag aria-hidden /> Report this product
       </button>

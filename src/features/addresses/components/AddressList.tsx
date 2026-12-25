@@ -32,7 +32,7 @@ export function AddressList({ user, title, renderChoice }: AddressListProps) {
   return (
     <section>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="display text-2xl">{title}</h2>
         <Button variant="outline" onClick={() => setEditing('new')}>
           Add address
         </Button>
@@ -44,19 +44,19 @@ export function AddressList({ user, title, renderChoice }: AddressListProps) {
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2">
               {items.map((address) => (
-                <li key={address.slug} className="relative border border-line bg-white p-5 has-checked:border-brand has-checked:bg-cream">
+                <li key={address.slug} className="relative rounded-xl border border-line p-5 has-checked:border-ink has-checked:outline has-checked:outline-ink">
                   {renderChoice?.(address)}
-                  <address className="space-y-1 pr-16 text-sm not-italic">
+                  <address className="space-y-1 pr-16 not-italic">
                     <p className="font-semibold">{address.name}</p>
                     <p>{address.address}</p>
                     <p>{[address.thana, address.district, address.division].filter(Boolean).join(', ')}</p>
                     <p className="text-muted">{address.phone}</p>
                   </address>
                   <span className="absolute top-3 right-3 z-10 flex">
-                    <button type="button" aria-label={`Change the address of ${address.name}`} onClick={() => setEditing(address)} className="p-2">
+                    <button type="button" aria-label={`Change the address of ${address.name}`} onClick={() => setEditing(address)} className="rounded-lg p-2 text-muted hover:text-ink">
                       <FiEdit2 />
                     </button>
-                    <button type="button" aria-label={`Delete the address of ${address.name}`} onClick={() => setRemoving(address)} className="p-2 text-danger">
+                    <button type="button" aria-label={`Delete the address of ${address.name}`} onClick={() => setRemoving(address)} className="rounded-lg p-2 text-muted hover:text-danger">
                       <FiTrash2 />
                     </button>
                   </span>

@@ -3,16 +3,25 @@ import { Picture } from '@/components/ui/Picture';
 import { bannerHref } from '@/lib/links';
 import type { Advertisement } from '@/types/api';
 
-export function AdBanner({ ad, className = '' }: { ad: Advertisement; className?: string }) {
+/** `wide` fills a row, with the words beside the picture. `half` shares a row, with the words below it. */
+export function AdBanner({ ad, shape = 'wide' }: { ad: Advertisement; shape?: 'wide' | 'half' }) {
+  const isWide = shape === 'wide';
   return (
-    <Link href={bannerHref(ad.categoryLink)} className={`group relative flex items-center overflow-hidden bg-line p-8 ${className}`}>
-      <Picture src={ad.adImage} alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
-      <span aria-hidden className="absolute inset-0 bg-linear-to-r from-white/90 to-white/20" />
-      <span className="relative flex max-w-xs flex-col gap-2">
-        {ad.badge && <span className="w-fit bg-brand px-2 py-0.5 text-xs font-semibold">{ad.badge}</span>}
-        <span className="text-sm text-muted">{ad.titleOne || ad.title}</span>
-        <span className="text-2xl font-semibold">{ad.titleTwo}</span>
-        <span className="mt-2 text-sm font-semibold underline-offset-4 group-hover:underline">Shop now</span>
+    <Link
+      href={bannerHref(ad.categoryLink)}
+      className={`group ${isWide ? 'grid overflow-hidden rounded-2xl bg-surface md:grid-cols-[5fr_7fr]' : 'block'}`}
+    >
+      <span
+        className={`relative block ${isWide ? 'min-h-[220px] md:order-1 md:min-h-[340px]' : 'aspect-3/2 overflow-hidden rounded-2xl bg-surface'}`}
+      >
+        <Picture src={ad.adImage} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+      </span>
+      <span className={`flex flex-col items-start justify-center gap-2 ${isWide ? 'p-7 md:p-12' : 'pt-4'}`}>
+        <span className={`display ${isWide ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{ad.titleTwo || ad.title}</span>
+        {(ad.titleOne || ad.badge) && <span className="text-lg text-muted">{ad.titleOne || ad.badge}</span>}
+        <span className="font-semibold underline decoration-line decoration-2 underline-offset-4 group-hover:decoration-ink">
+          Shop now
+        </span>
       </span>
     </Link>
   );

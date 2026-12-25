@@ -32,18 +32,20 @@ export default async function BlogPage(props: BlogPageProps) {
   return (
     <div className="shell">
       <Breadcrumbs trail={[{ label: 'Blog', href: '/blogs' }]} current={title} />
-      <div className="mx-auto max-w-3xl space-y-12">
-        <article className="bg-white">
-          <div className="relative aspect-2/1">
-            <Picture src={imageURL} alt="" fill priority sizes="(min-width: 800px) 768px, 100vw" className="object-cover" />
-          </div>
-          <div className="space-y-5 p-6 md:p-10">
-            <p className="text-sm text-muted">{[postBy, formatDate(createdAt)].filter(Boolean).join(', ')}</p>
-            <h1 className="text-3xl font-semibold">{title}</h1>
-            <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: cleanHtml(longDescription) }} />
-            <ShareLinks path={`/blogs/${slug}`} />
-          </div>
-        </article>
+      <article>
+        <header className="mb-8 max-w-4xl space-y-4">
+          <h1 className="display text-4xl md:text-6xl">{title}</h1>
+          <p className="text-muted">{[postBy, formatDate(createdAt)].filter(Boolean).join(', ')}</p>
+        </header>
+        <div className="relative aspect-3/2 overflow-hidden rounded-2xl bg-surface md:aspect-21/9">
+          <Picture src={imageURL} alt="" fill priority sizes="(min-width: 1216px) 1168px, 100vw" className="object-cover" />
+        </div>
+        <div className="mt-10 max-w-[68ch] space-y-8">
+          <div className="prose prose-lg max-w-none text-ink" dangerouslySetInnerHTML={{ __html: cleanHtml(longDescription) }} />
+          <ShareLinks path={`/blogs/${slug}`} />
+        </div>
+      </article>
+      <div className="mt-16 max-w-[68ch]">
         <BlogComments blogSlug={slug} />
       </div>
     </div>

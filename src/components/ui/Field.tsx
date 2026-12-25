@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 
 const CONTROL =
-  'w-full border border-line bg-white px-4 text-sm outline-none focus:border-ink disabled:bg-surface disabled:text-muted';
+  'w-full rounded-lg border border-line bg-white px-4 text-base outline-none focus:border-ink disabled:bg-surface disabled:text-muted';
 
 interface FieldProps {
   label: string;
@@ -11,12 +11,12 @@ interface FieldProps {
 function Labelled({ id, label, hint, required, children }: FieldProps & { id: string; required?: boolean; children: ReactNode }) {
   return (
     <div className="w-full">
-      <label htmlFor={id} className="mb-2 block text-[13px] text-muted">
+      <label htmlFor={id} className="mb-2 block text-sm text-muted">
         {label}
         {required && <span aria-hidden> *</span>}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function SelectField({ label, hint, className = '', ...props }: FieldProp
   const id = useId();
   return (
     <Labelled id={id} label={label} hint={hint} required={props.required}>
-      <select id={id} className={`${CONTROL} h-12 ${className}`} {...props} />
+      <select id={id} className={`${CONTROL} h-12 pr-10 ${className}`} {...props} />
     </Labelled>
   );
 }

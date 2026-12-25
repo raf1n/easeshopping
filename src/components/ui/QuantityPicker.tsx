@@ -9,7 +9,7 @@ interface QuantityPickerProps {
 
 export function QuantityPicker({ value, max, disabled, onChange }: QuantityPickerProps) {
   return (
-    <div role="group" aria-label="Quantity" className="flex h-12 w-32 items-center justify-between border border-line bg-white">
+    <div role="group" aria-label="Quantity" className="flex h-12 w-32 items-center justify-between rounded-lg border border-line bg-white">
       <button
         type="button"
         aria-label="One less"
@@ -19,7 +19,7 @@ export function QuantityPicker({ value, max, disabled, onChange }: QuantityPicke
       >
         <FiMinus />
       </button>
-      <span aria-live="polite">{value}</span>
+      <span aria-live="polite" className="tabular-nums">{value}</span>
       <button
         type="button"
         aria-label="One more"

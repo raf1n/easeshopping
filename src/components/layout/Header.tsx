@@ -2,30 +2,40 @@
 
 import Link from 'next/link';
 import { FiHeart } from 'react-icons/fi';
+import { SearchForm } from '@/features/search/components/SearchForm';
 import { useWishlist } from '@/features/wishlist/useWishlist';
+import { countProducts } from '@/lib/format';
+import { BrowseMenu } from './BrowseMenu';
 import { CartMenu } from './CartMenu';
-import { CategoryMenu } from './CategoryMenu';
 import { CountBadge } from './CountBadge';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
-import { MAIN_LINKS } from './navigation';
-import { SearchForm } from './SearchForm';
-import { TrendingMenu } from './TrendingMenu';
 import { UserMenu } from './UserMenu';
 
 export function Header() {
   const wishlist = useWishlist();
 
   return (
-    <header className="relative z-40 bg-white print:hidden">
-      <div className="shell flex items-center justify-between gap-4 py-4 lg:gap-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-white print:hidden">
+      <div className="shell flex h-16 items-center gap-3 lg:h-[72px] lg:gap-5">
         <MobileMenu />
         <Logo />
-        <SearchForm className="hidden w-full max-w-[520px] lg:flex" />
-        <div className="flex items-center gap-5">
+        <div className="hidden lg:block">
+          <BrowseMenu />
+        </div>
+        <SearchForm className="hidden flex-1 lg:flex" />
+        <nav aria-label="Main" className="hidden gap-5 font-medium xl:flex">
+          <Link href="/flash-sale" className="hover:underline">
+            Flash sale
+          </Link>
+          <Link href="/become-seller" className="hover:underline">
+            Become a seller
+          </Link>
+        </nav>
+        <div className="ml-auto flex items-center gap-5 lg:ml-0">
           <Link
             href="/wishlist"
-            aria-label={`Wishlist, ${wishlist.items.length} products`}
+            aria-label={`Wishlist, ${countProducts(wishlist.items.length)}`}
             className="relative hidden py-2 sm:block"
           >
             <FiHeart size={22} aria-hidden />
@@ -35,28 +45,7 @@ export function Header() {
           <UserMenu />
         </div>
       </div>
-      <SearchForm className="mx-4 mb-4 lg:hidden" />
-
-      <div className="hidden h-[60px] bg-brand lg:block">
-        <div className="shell flex items-center gap-8">
-          <CategoryMenu />
-          <TrendingMenu />
-          <nav aria-label="Main" className="flex-1">
-            <ul className="flex gap-7 text-sm font-semibold">
-              {MAIN_LINKS.map(({ label, href }) => (
-                <li key={href}>
-                  <Link href={href} className="hover:underline">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Link href="/become-seller" className="bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-white hover:text-ink">
-            Become a seller
-          </Link>
-        </div>
-      </div>
+      <SearchForm className="mx-4 mb-3 lg:hidden" />
     </header>
   );
 }

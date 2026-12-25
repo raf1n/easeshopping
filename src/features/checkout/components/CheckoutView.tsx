@@ -101,7 +101,7 @@ function CheckoutForm({ user, items, onDone }: CheckoutFormProps) {
   };
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_400px]">
+    <div className="grid items-start gap-12 lg:grid-cols-[1fr_440px] lg:gap-14">
       <AddressList
         user={user}
         title="Delivery address"
@@ -116,30 +116,30 @@ function CheckoutForm({ user, items, onDone }: CheckoutFormProps) {
           />
         )}
       />
-      <form onSubmit={submit} className="space-y-6 bg-white p-6">
-        <h2 className="text-xl font-semibold">Your order</h2>
-        <ul className="space-y-3 text-sm">
+      <form onSubmit={submit} className="space-y-6 rounded-2xl bg-surface p-6 md:p-8">
+        <h2 className="display text-2xl">Your order</h2>
+        <ul className="space-y-3">
           {items.map((item) => (
             <li key={item.cartSlug} className="flex justify-between gap-4">
               <span>
                 {item.quantity} × {item.productName}
               </span>
-              <span className="font-medium">{formatMoney(unitPrice(item) * item.quantity)}</span>
+              <span className="tabular-nums">{formatMoney(unitPrice(item) * item.quantity)}</span>
             </li>
           ))}
         </ul>
         <CouponForm coupon={coupon} subTotal={totals.subTotal} onChange={setCoupon} />
-        <dl className="space-y-2 border-t border-line pt-4 text-sm">
+        <dl className="space-y-2 border-t border-line pt-4 tabular-nums">
           <Row name="Subtotal" amount={totals.subTotal} />
           {totals.discount > 0 && <Row name="Discount" amount={-totals.discount} />}
           <Row name="Delivery" amount={totals.shipping} />
-          <div className="flex justify-between pt-2 text-xl font-semibold">
+          <div className="flex items-baseline justify-between pt-2 text-lg">
             <dt>Total</dt>
-            <dd className="text-danger">{formatMoney(totals.total)}</dd>
+            <dd className="display text-3xl">{formatMoney(totals.total)}</dd>
           </div>
         </dl>
         <PaymentChoice value={paymentMethod} onChange={setPaymentMethod} />
-        <Button type="submit" disabled={isLoading} className="h-12 w-full">
+        <Button type="submit" variant="brand" disabled={isLoading} className="h-12 w-full">
           {isLoading ? 'Placing your order…' : paymentMethod === 'ssl' ? 'Continue to payment' : 'Place order'}
         </Button>
       </form>

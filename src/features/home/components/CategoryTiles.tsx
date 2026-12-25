@@ -6,21 +6,15 @@ export function CategoryTiles({ categories }: { categories: PopularCategory[] })
   if (categories.length === 0) return null;
   return (
     <section>
-      <h2 className="mb-5 text-xl font-semibold md:text-3xl">Popular categories</h2>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
+      <h2 className="sr-only">Popular categories</h2>
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(210px,1fr))] md:gap-6">
         {categories.map(({ slug, catSlug, catImage, categoriesData }) => (
           <li key={slug}>
-            <Link href={`/products?categories=${catSlug}`} className="group block bg-white p-4 text-center font-medium">
-              <span className="relative mb-3 block aspect-square overflow-hidden">
-                <Picture
-                  src={catImage || categoriesData?.catImage}
-                  alt=""
-                  fill
-                  sizes="220px"
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
+            <Link href={`/products?categories=${catSlug}`} className="group block">
+              <span className="relative block aspect-4/5 overflow-hidden rounded-xl bg-surface">
+                <Picture src={catImage || categoriesData?.catImage} alt="" fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover" />
               </span>
-              {categoriesData?.catName}
+              <span className="display mt-3 block text-2xl group-hover:underline">{categoriesData?.catName}</span>
             </Link>
           </li>
         ))}

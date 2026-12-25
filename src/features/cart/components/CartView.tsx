@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { FiTrash2 } from 'react-icons/fi';
-import { Button, ButtonLink } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { Picture } from '@/components/ui/Picture';
 import { QuantityPicker } from '@/components/ui/QuantityPicker';
@@ -33,24 +33,28 @@ export function CartView({ userSlug }: { userSlug: string }) {
             <ButtonLink href="/products">Shop now</ButtonLink>
           </Empty>
         ) : (
-          <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-            <ul className="divide-y divide-line bg-white">
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
+            <ul className="divide-y divide-line border-y border-line">
               {items.map((item) => (
                 <CartRow key={item.cartSlug} item={item} />
               ))}
             </ul>
-            <aside className="space-y-4 bg-white p-6">
-              <p className="flex justify-between font-medium">
+            <aside className="space-y-4 rounded-2xl bg-surface p-6 lg:sticky lg:top-24">
+              <p className="flex items-baseline justify-between text-lg">
                 Subtotal
-                <span className="text-danger">{formatMoney(orderTotals(items, null, 0).subTotal)}</span>
+                <span className="display text-3xl tabular-nums">{formatMoney(orderTotals(items, null, 0).subTotal)}</span>
               </p>
-              <p className="text-sm text-muted">Delivery and coupons are added at checkout.</p>
+              <p className="text-muted">Delivery and coupons are added at checkout.</p>
               <ButtonLink href="/checkout" className="w-full">
                 Go to checkout
               </ButtonLink>
-              <Button variant="outline" className="w-full" onClick={() => setIsClearing(true)}>
+              <button
+                type="button"
+                onClick={() => setIsClearing(true)}
+                className="w-full py-1 text-muted underline underline-offset-4 hover:text-ink"
+              >
                 Empty the cart
-              </Button>
+              </button>
             </aside>
             {isClearing && (
               <ConfirmModal
@@ -75,23 +79,23 @@ function CartRow({ item }: { item: CartProduct }) {
   const change = (quantity: number) => notify(changeQuantity({ cartSlug: item.cartSlug, quantity }).unwrap());
 
   return (
-    <li className="flex flex-wrap items-center gap-4 p-5">
-      <span className="relative size-20 shrink-0">
-        <Picture src={item.imageURL[0]} alt="" fill sizes="80px" className="object-contain" />
+    <li className="flex flex-wrap items-center gap-4 py-5">
+      <span className="relative size-24 shrink-0 overflow-hidden rounded-lg bg-surface">
+        <Picture src={item.imageURL[0]} alt="" fill sizes="96px" className="object-contain mix-blend-multiply" />
       </span>
       <div className="min-w-40 flex-1">
-        <Link href={`/products/${item.slug}`} className="line-clamp-2 font-medium hover:underline">
+        <Link href={`/products/${item.slug}`} className="line-clamp-2 text-lg leading-snug hover:underline">
           {item.productName}
         </Link>
-        <p className="text-sm text-muted">{formatMoney(unitPrice(item))}</p>
+        <p className="text-muted tabular-nums">{formatMoney(unitPrice(item))}</p>
         {item.stock < item.quantity && (
-          <p className="text-sm font-medium text-danger">{item.stock > 0 ? `Only ${item.stock} left` : 'Sold out'}</p>
+          <p className="font-medium text-danger">{item.stock > 0 ? `Only ${item.stock} left` : 'Sold out'}</p>
         )}
       </div>
       <QuantityPicker value={item.quantity} max={item.stock} disabled={isLoading} onChange={change} />
-      <span className="w-24 text-right font-semibold">{formatMoney(orderTotals([item], null, 0).subTotal)}</span>
-      <button type="button" aria-label={`Remove ${item.productName}`} disabled={isBusy} onClick={() => remove(item.slug)} className="p-2">
-        <FiTrash2 />
+      <span className="display ml-auto w-24 text-right text-xl tabular-nums">{formatMoney(orderTotals([item], null, 0).subTotal)}</span>
+      <button type="button" aria-label={`Remove ${item.productName}`} disabled={isBusy} onClick={() => remove(item.slug)} className="rounded-lg p-2.5 text-muted hover:bg-surface hover:text-ink">
+        <FiTrash2 size={18} />
       </button>
     </li>
   );

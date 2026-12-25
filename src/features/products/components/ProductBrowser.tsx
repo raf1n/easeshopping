@@ -1,10 +1,12 @@
 'use client';
 
+import { FiChevronDown, FiSliders } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { Query } from '@/components/ui/Query';
 import { Empty } from '@/components/ui/Status';
 import { PAGE_SIZE } from '@/lib/config';
+import { countProducts } from '@/lib/format';
 import type { Page, Product } from '@/types/api';
 import { HIGHLIGHTS, SORTS, type ProductFilters, type Sort } from '../productFilters';
 import { FilterPanel } from './FilterPanel';
@@ -23,23 +25,26 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
   const title = filters.search ? `Results for “${filters.search}”` : filters.highlight && HIGHLIGHTS[filters.highlight];
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[270px_1fr]">
-      <details className="bg-white lg:hidden">
-        <summary className="p-4 font-semibold">Filters</summary>
+    <div className="grid items-start gap-8 lg:grid-cols-[230px_1fr] lg:gap-12">
+      <details className="group rounded-xl border border-line lg:hidden">
+        <summary className="flex list-none items-center gap-3 p-4 font-semibold [&::-webkit-details-marker]:hidden">
+          <FiSliders aria-hidden /> Filters
+          <FiChevronDown aria-hidden className="ml-auto text-muted transition-transform group-open:rotate-180" />
+        </summary>
         {panel}
       </details>
       <aside aria-label="Filters" className="hidden lg:block">
         {panel}
       </aside>
       <section aria-label="Products">
-        {title && <h2 className="mb-4 text-xl font-semibold">{title}</h2>}
-        <div className="mb-6 flex items-center justify-between gap-4 bg-white p-4 text-sm">
-          <p aria-live="polite">{request.data ? `${request.data.total} products` : 'Loading products'}</p>
+        {title && <h2 className="display mb-4 text-2xl">{title}</h2>}
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <p aria-live="polite">{request.data ? countProducts(request.data.total) : 'Loading products'}</p>
           <select
             aria-label="Sort by"
             value={filters.sort}
             onChange={(event) => onChange({ sort: event.target.value as Sort })}
-            className="border border-line px-3 py-2"
+            className="control h-11 pl-4 font-medium"
           >
             {Object.entries(SORTS).map(([value, { label }]) => (
               <option key={value} value={value}>
