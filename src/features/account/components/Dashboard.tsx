@@ -1,55 +1,105 @@
 'use client';
 
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { ButtonLink } from '@/components/ui/Button';
 import { Query } from '@/components/ui/Query';
-import { useGetOrdersQuery } from '@/features/orders/ordersApi';
+import { Empty } from '@/components/ui/Status';
+import { useGetAddressesQuery } from '@/features/addresses/addressesApi';
 import type { SessionUser } from '@/features/auth/sessionSlice';
-import type { OrderStatus } from '@/types/api';
+import { OrderRow } from '@/features/orders/components/OrderRow';
+import { useGetOrdersQuery } from '@/features/orders/ordersApi';
 import { useGetAccountQuery } from '../accountApi';
+import { LatestOrder } from './LatestOrder';
+
+const RECENT_ORDERS = 4;
 
 export function Dashboard({ user }: { user: SessionUser }) {
-  const account = useGetAccountQuery(user.slug);
-
   return (
     <div className="space-y-12">
-      <ul className="grid grid-cols-3 divide-x divide-line rounded-2xl bg-surface py-6">
-        <OrderCount userSlug={user.slug} label="All orders" />
-        <OrderCount userSlug={user.slug} label="Pending" orderStatus="pending" />
-        <OrderCount userSlug={user.slug} label="Completed" orderStatus="completed" />
-      </ul>
-      <section>
-        <h2 className="display mb-4 text-2xl">Personal information</h2>
-        <Query of={account}>
-          {({ fullName, email, phone, address }) => (
-            <dl className="grid grid-cols-[100px_1fr] gap-y-3 text-lg">
-              {Object.entries({ Name: fullName, Email: email, Phone: phone, Address: address?.address }).map(
-                ([name, value]) => (
-                  <div key={name} className="contents">
-                    <dt className="text-muted">{name}</dt>
-                    <dd className="break-words">{value || 'Not set'}</dd>
-                  </div>
-                ),
-              )}
-            </dl>
-          )}
-        </Query>
-      </section>
+      <RecentOrders userSlug={user.slug} />
+      <div className="grid gap-x-12 gap-y-10 border-t border-line pt-8 sm:grid-cols-2">
+        <Details userSlug={user.slug} />
+        <DeliveryAddress email={user.email} />
+      </div>
     </div>
   );
 }
 
-interface OrderCountProps {
-  userSlug: string;
-  label: string;
-  orderStatus?: OrderStatus;
+function RecentOrders({ userSlug }: { userSlug: string }) {
+  const orders = useGetOrdersQuery({ userSlug, limit: RECENT_ORDERS, sortBy: 'createdAt', sortType: 'desc' });
+  return (
+    <Query of={orders}>
+      {({ items: [latest, ...earlier] }) =>
+        latest ? (
+          <div className="space-y-10">
+            <LatestOrder order={latest} />
+            {earlier.length > 0 && (
+              <section>
+                <Heading title="Earlier orders" link={{ label: 'All orders', href: '/account/orders' }} />
+                <ul className="divide-y divide-line">
+                  {earlier.map((order) => (
+                    <OrderRow key={order.slug} order={order} />
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        ) : (
+          <Empty title="You have no orders yet">
+            <ButtonLink href="/products">Shop now</ButtonLink>
+          </Empty>
+        )
+      }
+    </Query>
+  );
 }
 
-/** Asks for one order only, because the answer also holds how many there are. */
-function OrderCount({ userSlug, label, orderStatus }: OrderCountProps) {
-  const { data } = useGetOrdersQuery({ userSlug, orderStatus, limit: 1 });
+function Details({ userSlug }: { userSlug: string }) {
   return (
-    <li className="px-5 md:px-8">
-      <p className="text-muted">{label}</p>
-      <p className="display text-4xl tabular-nums">{data?.total ?? '…'}</p>
-    </li>
+    <section>
+      <Heading title="Your details" link={{ label: 'Change', href: '/account/profile' }} />
+      <Query of={useGetAccountQuery(userSlug)}>
+        {({ fullName, email, phone }) => (
+          <div className="space-y-1 break-words">
+            <p className="font-semibold">{fullName}</p>
+            <p>{email}</p>
+            <p className={phone ? '' : 'text-muted'}>{phone || 'No phone number yet'}</p>
+          </div>
+        )}
+      </Query>
+    </section>
+  );
+}
+
+function DeliveryAddress({ email }: { email: string }) {
+  return (
+    <section>
+      <Heading title="Delivery address" link={{ label: 'All addresses', href: '/account/addresses' }} />
+      <Query of={useGetAddressesQuery(email)}>
+        {([address]) =>
+          address ? (
+            <address className="space-y-1 not-italic">
+              <p className="font-semibold">{address.name}</p>
+              <p>{address.address}</p>
+              <p>{[address.thana, address.district, address.division].filter(Boolean).join(', ')}</p>
+            </address>
+          ) : (
+            <p className="text-muted">No address yet. Add one, and checkout goes faster.</p>
+          )
+        }
+      </Query>
+    </section>
+  );
+}
+
+function Heading({ title, link }: { title: ReactNode; link: { label: string; href: string } }) {
+  return (
+    <div className="mb-3 flex items-baseline justify-between gap-4">
+      <h2 className="display text-2xl">{title}</h2>
+      <Link href={link.href} className="shrink-0 underline decoration-line underline-offset-4 hover:decoration-ink">
+        {link.label}
+      </Link>
+    </div>
   );
 }

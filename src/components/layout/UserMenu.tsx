@@ -8,7 +8,7 @@ import { useUser } from '@/features/auth/useUser';
 import { Dropdown } from './Dropdown';
 
 const LINKS = [
-  { label: 'Dashboard', href: '/account' },
+  { label: 'Your account', href: '/account' },
   { label: 'Orders', href: '/account/orders' },
   { label: 'Addresses', href: '/account/addresses' },
   { label: 'Questions and answers', href: '/faq' },
