@@ -1,6 +1,6 @@
 'use client';
 
-import { allDivision, districtsOf, upazilaNamesOf, type DivisionName } from '@bangladeshi/bangladesh-address';
+import { allDivision, districtsOf, type DivisionName } from '@bangladeshi/bangladesh-address';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SelectField, TextArea, TextField } from '@/components/ui/Field';
@@ -9,6 +9,7 @@ import { formValues } from '@/lib/formValues';
 import { notify } from '@/lib/notify';
 import type { Address, AddressInput } from '@/types/api';
 import { useAddAddressMutation, useUpdateAddressMutation } from '../addressesApi';
+import { thanasOf } from '../thanas';
 
 interface AddressFormProps {
   /** The address to change. Without it, a new one is added. */
@@ -62,7 +63,7 @@ export function AddressForm({ address, defaults, onClose }: AddressFormProps) {
           <Options values={division ? districtsOf(division as DivisionName) : []} />
         </SelectField>
         <SelectField key={district} label="Thana" name="thana" defaultValue={address?.thana ?? ''} disabled={!district} required>
-          <Options values={district ? upazilaNamesOf(district) : []} />
+          <Options values={district ? thanasOf(district) : []} />
         </SelectField>
         <div className="sm:col-span-2">
           <TextArea label="House, road and area" name="address" defaultValue={address?.address} rows={2} maxLength={300} required />
