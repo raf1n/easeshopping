@@ -2,7 +2,7 @@
 
 The customer side of EaseShopping, a shop where many sellers offer their products: search and filters, cart, wishlist, coupons, checkout, order history, reviews, seller pages and a blog.
 
-It works with the [backend](https://github.com/raf1n/ecommerce-nestjs-backend) and the admin and seller panel, which have their own repositories.
+It works with the [backend](https://github.com/raf1n/easeshopping-backend) and the admin and seller panel, which have their own repositories.
 
 ## Built with
 
