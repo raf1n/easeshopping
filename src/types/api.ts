@@ -38,6 +38,7 @@ export type SiteData = Schemas['SiteData'];
 export type Slider = Schemas['Slider'];
 export type SubCategory = Schemas['SubCategory'];
 export type Tokens = Schemas['TokensResponse'];
+export type UploadForm = Schemas['UploadForm'];
 export type User = Schemas['User'];
 export type WishlistProduct = Schemas['WishlistProduct'];
 
