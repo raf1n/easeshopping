@@ -21,15 +21,15 @@ export function SearchForm({ className = '' }: { className?: string }) {
   };
 
   return (
-    <form role="search" onSubmit={search} className={`flex h-11 border border-line bg-white ${className}`}>
+    <form role="search" onSubmit={search} className={`flex h-11 rounded-lg bg-surface focus-within:outline-2 focus-within:outline-ink ${className}`}>
       <input
         type="search"
         name="search"
         aria-label="Search products"
         placeholder="Search products"
-        className="min-w-0 flex-1 px-4 text-sm"
+        className="min-w-0 flex-1 bg-transparent px-4 outline-none"
       />
-      <select name="categories" aria-label="Category" className="hidden w-40 border-l border-line px-3 text-xs text-muted sm:block">
+      <select name="categories" aria-label="Category" className="hidden w-40 bg-transparent px-2 text-sm text-muted sm:block">
         <option value="">All categories</option>
         {data?.categories.map(({ catSlug, catName }) => (
           <option key={catSlug} value={catSlug}>
@@ -37,9 +37,8 @@ export function SearchForm({ className = '' }: { className?: string }) {
           </option>
         ))}
       </select>
-      <button type="submit" className="flex items-center gap-2 bg-brand px-5 text-sm font-semibold">
-        <FiSearch aria-hidden />
-        <span className="max-sm:sr-only">Search</span>
+      <button type="submit" aria-label="Search" className="grid w-12 shrink-0 place-items-center">
+        <FiSearch size={18} aria-hidden />
       </button>
     </form>
   );

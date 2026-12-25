@@ -2,21 +2,20 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --font-sans: var(--font-inter), sans-serif;
+  --font-sans: var(--font-anek), sans-serif;
   --color-brand: #ffbb38;
-  --color-ink: #222222;
-  --color-muted: #6b6b6b;
-  --color-line: #e8e8e8;
-  --color-danger: #d91f25;
-  --color-surface: #f8f8f8;
-  --color-cream: #fffaef;
-  --shadow-card: 0 15px 64px 0 rgb(0 0 0 / 0.05);
-  --shadow-menu: 0 15px 50px 0 rgb(0 0 0 / 0.14);
+  --color-ink: #1f1f1c;
+  --color-muted: #63635d;
+  --color-line: #e3e3dd;
+  --color-danger: #c4281c;
+  --color-surface: #f4f4f1;
+  --shadow-card: 0 0 0 1px var(--color-line);
+  --shadow-menu: 0 12px 32px 0 rgb(31 31 28 / 0.12), 0 0 0 1px var(--color-line);
 }
 
 @layer base {
   body {
-    @apply bg-surface text-ink;
+    @apply bg-white text-ink;
   }
 
   button:not(:disabled),
@@ -33,6 +32,20 @@
 
 @utility shell {
   @apply mx-auto w-full max-w-[1216px] px-4 md:px-6;
+}
+
+/** Headings and prices. The narrower cut of the same font. */
+@utility display {
+  @apply font-semibold text-balance;
+  font-stretch: 88%;
+  line-height: 1.08;
+}
+
+/** A shop's price tag, with the hole for the string. Only for real discounts. */
+@utility price-tag {
+  @apply inline-flex h-6 items-center pr-2 pl-5 text-sm font-semibold whitespace-nowrap text-ink;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+  background: radial-gradient(circle at 11px 50%, white 2px, var(--color-brand) 2.5px);
 }
 
 @media (prefers-reduced-motion: reduce) {

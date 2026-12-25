@@ -1,8 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { formatDate } from '@/lib/format';
 import { endOfShopDay } from '@/lib/shopDay';
 import { timeLeft } from '../timeLeft';
+
+/** Longer than this, a ticking clock says less than the date does. */
+const LONGEST_COUNTDOWN_DAYS = 30;
+const twoDigits = (amount: number) => String(amount).padStart(2, '0');
 
 export function CountDown({ lastDay }: { lastDay: string }) {
   const [now, setNow] = useState<number | null>(null);
@@ -15,18 +20,19 @@ export function CountDown({ lastDay }: { lastDay: string }) {
   }, []);
 
   // The server's clock differs from the visitor's, so the time is only shown in the browser.
-  if (now === null) return <div className="h-20" />;
+  if (now === null) return <p className="h-7" />;
   const left = timeLeft(endOfShopDay(lastDay), now);
-  if (!left) return <p className="flex h-20 items-center font-semibold">This sale has ended</p>;
+  if (!left) return <p className="h-7 font-semibold">This sale has ended</p>;
+  if (left.days > LONGEST_COUNTDOWN_DAYS) return <p className="h-7">Ends on {formatDate(lastDay)}</p>;
 
+  const { days, hours, minutes, seconds } = left;
   return (
-    <dl role="timer" className="flex h-20 gap-3">
-      {Object.entries(left).map(([unit, amount]) => (
-        <div key={unit} className="flex min-w-18 px-2 flex-col-reverse items-center justify-center rounded bg-white">
-          <dt className="text-xs text-muted capitalize">{unit}</dt>
-          <dd className="text-2xl font-bold tabular-nums">{String(amount).padStart(2, '0')}</dd>
-        </div>
-      ))}
-    </dl>
+    <p role="timer" className="h-7 text-lg tabular-nums">
+      Ends in{' '}
+      <span className="font-semibold">
+        {days > 0 && `${days} ${days === 1 ? 'day' : 'days'} `}
+        {[hours, minutes, seconds].map(twoDigits).join(':')}
+      </span>
+    </p>
   );
 }

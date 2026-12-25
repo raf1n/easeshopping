@@ -21,7 +21,7 @@ export function FilterPanel({ filters, onChange, onClear }: FilterPanelProps) {
   };
 
   return (
-    <div className="space-y-8 bg-white p-6">
+    <div className="space-y-8 max-lg:p-5">
       <CheckList
         title="Categories"
         options={data?.categories.map(({ catSlug, catName }) => ({ value: catSlug, label: catName })) ?? []}
@@ -47,7 +47,7 @@ export function FilterPanel({ filters, onChange, onClear }: FilterPanelProps) {
         selected={filters.brands}
         onToggle={(slug) => onChange({ brands: toggle(filters.brands, slug) })}
       />
-      <button type="button" onClick={onClear} className="text-sm font-semibold underline">
+      <button type="button" onClick={onClear} className="font-medium underline underline-offset-4">
         Clear all filters
       </button>
     </div>
@@ -64,7 +64,7 @@ function PriceInput({ name, label, value }: { name: string; label: string; value
       aria-label={label}
       placeholder={name === 'min' ? 'From' : 'To'}
       defaultValue={value}
-      className="h-10 w-full min-w-0 border border-line px-3"
+      className="h-10 w-full min-w-0 rounded-lg border border-line px-3 text-base"
     />
   );
 }
@@ -80,7 +80,7 @@ function CheckList({ title, options, selected, onToggle }: CheckListProps) {
   return (
     <fieldset>
       <legend className="mb-3 font-semibold">{title}</legend>
-      <ul className="max-h-60 space-y-2 overflow-y-auto text-sm">
+      <ul className="max-h-60 space-y-2 overflow-y-auto">
         {options.map(({ value, label }) => (
           <li key={value}>
             <label className="flex cursor-pointer items-center gap-3">
@@ -88,7 +88,7 @@ function CheckList({ title, options, selected, onToggle }: CheckListProps) {
                 type="checkbox"
                 checked={selected.includes(value)}
                 onChange={() => onToggle(value)}
-                className="size-4 accent-brand"
+                className="size-4 accent-ink"
               />
               {label}
             </label>

@@ -1,11 +1,11 @@
 export const MAIN_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Products', href: '/products' },
+  { label: 'All products', href: '/products' },
   { label: 'Flash sale', href: '/flash-sale' },
   { label: 'Brands', href: '/brands' },
   { label: 'Sellers', href: '/sellers' },
   { label: 'Blog', href: '/blogs' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Become a seller', href: '/become-seller' },
 ];
 
 export const FOOTER_LINKS = [

@@ -23,7 +23,7 @@ export function PaymentChoice({ value, onChange }: PaymentChoiceProps) {
       {METHODS.map((method) => (
         <label
           key={method.value}
-          className="flex min-h-14 cursor-pointer items-center gap-3 border border-line px-4 py-2 text-sm font-medium has-checked:border-brand has-checked:bg-cream"
+          className="flex min-h-14 cursor-pointer items-center gap-3 border border-line px-4 py-2 text-sm font-medium has-checked:border-brand has-checked:bg-surface"
         >
           <input
             type="radio"

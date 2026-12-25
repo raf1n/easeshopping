@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 
 const CONTROL =
-  'w-full border border-line bg-white px-4 text-sm outline-none focus:border-ink disabled:bg-surface disabled:text-muted';
+  'w-full rounded-lg border border-line bg-white px-4 text-base outline-none focus:border-ink disabled:bg-surface disabled:text-muted';
 
 interface FieldProps {
   label: string;
@@ -11,7 +11,7 @@ interface FieldProps {
 function Labelled({ id, label, hint, required, children }: FieldProps & { id: string; required?: boolean; children: ReactNode }) {
   return (
     <div className="w-full">
-      <label htmlFor={id} className="mb-2 block text-[13px] text-muted">
+      <label htmlFor={id} className="mb-2 block text-sm text-muted">
         {label}
         {required && <span aria-hidden> *</span>}
       </label>

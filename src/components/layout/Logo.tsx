@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { FiShoppingBag } from 'react-icons/fi';
 
 export function Logo() {
   return (
-    <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight">
-      <span className="grid size-9 place-items-center rounded-full bg-brand">
-        <FiShoppingBag size={18} aria-hidden />
-      </span>
+    <Link href="/" className="display inline-flex shrink-0 items-center gap-2 text-[26px] font-bold">
+      <svg viewBox="0 0 28 28" aria-hidden className="size-7">
+        <path d="M13 3h10a2 2 0 0 1 2 2v10L14.4 25.6a2 2 0 0 1-2.8 0L2.4 16.4a2 2 0 0 1 0-2.8z" className="fill-brand" />
+        <circle cx="19.5" cy="8.5" r="2.25" className="fill-white" />
+      </svg>
       EaseShopping
     </Link>
   );

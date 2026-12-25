@@ -33,7 +33,7 @@ export function CouponForm({ coupon, subTotal, onChange }: CouponFormProps) {
 
   if (coupon) {
     return (
-      <p className="flex items-center justify-between bg-cream px-4 py-3 text-sm">
+      <p className="flex items-center justify-between bg-surface px-4 py-3 text-sm">
         Coupon {coupon.code}
         <button type="button" onClick={() => onChange(null)} className="font-semibold underline">
           Remove

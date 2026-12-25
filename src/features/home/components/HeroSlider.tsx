@@ -14,29 +14,29 @@ export function HeroSlider({ slides }: { slides: Slider[] }) {
     track.current?.scrollTo({ left: index * track.current.clientWidth, behavior: 'smooth' });
 
   return (
-    <section aria-label="Offers" className="relative h-full min-h-[260px] overflow-hidden bg-line md:min-h-[460px]">
+    <section aria-label="Offers" className="relative overflow-hidden rounded-2xl bg-brand">
       <ul
         ref={track}
         onScroll={({ currentTarget: { scrollLeft, clientWidth } }) => setCurrent(Math.round(scrollLeft / clientWidth))}
-        className="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
+        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
       >
         {slides.map((slide, index) => (
-          <li key={slide.slug} className="relative flex w-full shrink-0 snap-start items-center px-6 md:px-12">
-            <Picture src={slide.image} alt="" fill priority={index === 0} sizes="(min-width: 1280px) 740px, 100vw" className="object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent" />
-            <div className="relative text-white">
-              {slide.badge && (
-                <p className="mb-4 w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">{slide.badge}</p>
-              )}
-              <p className="text-xl md:text-4xl">{slide.titleOne}</p>
-              <h2 className="mb-6 max-w-md text-2xl font-bold md:text-5xl md:leading-[1.2]">{slide.titleTwo}</h2>
-              <ButtonLink href={bannerHref(slide.productLink)}>Shop now</ButtonLink>
+          <li key={slide.slug} className="grid w-full shrink-0 snap-start md:min-h-[500px] md:grid-cols-[5fr_6fr]">
+            <div className="flex flex-col items-start justify-center gap-5 px-6 pt-8 pb-16 max-md:order-1 md:p-14">
+              <h2 className="display text-5xl md:text-7xl">{slide.titleOne}</h2>
+              <p className="max-w-sm text-xl leading-snug">{slide.titleTwo}</p>
+              <ButtonLink href={bannerHref(slide.productLink)} variant="dark" className="min-h-12">
+                Shop now
+              </ButtonLink>
+            </div>
+            <div className="relative min-h-[260px]">
+              <Picture src={slide.image} alt="" fill priority={index === 0} sizes="(min-width: 768px) 660px, 100vw" className="object-cover" />
             </div>
           </li>
         ))}
       </ul>
       {slides.length > 1 && (
-        <div className="absolute right-5 bottom-5 flex gap-2">
+        <div className="absolute bottom-5 left-5 flex md:left-13">
           {slides.map(({ slug }, index) => (
             <button
               key={slug}
@@ -44,9 +44,9 @@ export function HeroSlider({ slides }: { slides: Slider[] }) {
               aria-label={`Offer ${index + 1}`}
               aria-current={index === current}
               onClick={() => show(index)}
-              className="grid h-6 w-8 place-items-center"
+              className="group grid h-6 w-10 place-items-center px-1"
             >
-              <span className={`h-1 w-full rounded-full ${index === current ? 'bg-white' : 'bg-white/40'}`} />
+              <span className="h-0.5 w-full bg-ink/25 group-aria-[current=true]:bg-ink" />
             </button>
           ))}
         </div>

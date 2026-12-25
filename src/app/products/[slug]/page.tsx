@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/ui/PageHeader';
 import { ShareLinks } from '@/components/ui/ShareLinks';
-import { Stars } from '@/components/ui/Stars';
+import { Rating } from '@/components/ui/Stars';
+import { BuyingFacts } from '@/features/products/components/BuyingFacts';
 import { ProductActions } from '@/features/products/components/ProductActions';
 import { ProductGallery } from '@/features/products/components/ProductGallery';
-import { ProductPrice } from '@/features/products/components/ProductPrice';
+import { DiscountTag, ProductPrice } from '@/features/products/components/ProductPrice';
 import { RelatedProducts } from '@/features/products/components/RelatedProducts';
 import { ReportProduct } from '@/features/products/components/ReportProduct';
 import { ProductReviews } from '@/features/reviews/components/ProductReviews';
@@ -50,57 +51,50 @@ export default async function ProductPage(props: ProductPageProps) {
   const { slug, productName } = product;
 
   return (
-    <>
-      <div className="bg-white pb-14">
-        <div className="shell">
-          <Breadcrumbs trail={[{ label: 'Products', href: '/products' }]} current={productName} />
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <ProductGallery images={product.imageURL} name={productName} />
-            <div className="space-y-6">
-              {brand && (
-                <Link href={`/products?brands=${brand.slug}`} className="text-xs tracking-wide text-muted hover:underline">
-                  {brand.name}
-                </Link>
-              )}
-              <h1 className="text-2xl font-semibold">{productName}</h1>
-              <Stars rating={product.rating} size={20} />
-              <p>
-                <ProductPrice product={product} size="large" />
-              </p>
-              <p className="leading-7 whitespace-pre-line text-muted">{product.description}</p>
-              {product.stock > 0 && (
-                <p className="w-fit rounded-lg bg-cream px-4 py-3 text-sm font-semibold">{product.stock} in stock</p>
-              )}
-              <ProductActions product={product} />
-              <dl className="space-y-1 text-[13px] text-muted">
-                {category && <Detail name="Category" href={`/products?categories=${category.catSlug}`} value={category.catName} />}
-                {seller?.shop?.shopName && (
-                  <Detail name="Sold by" href={`/sellers/${seller.slug}`} value={seller.shop.shopName} />
-                )}
-              </dl>
-              <ReportProduct productSlug={slug} />
-              <ShareLinks path={`/products/${slug}`} />
-            </div>
+    <div className="shell">
+      <Breadcrumbs trail={[{ label: 'Products', href: '/products' }]} current={productName} />
+      <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <ProductGallery images={product.imageURL} name={productName} />
+
+        <section aria-label="Buy" className="space-y-6 lg:sticky lg:top-24 lg:row-span-2">
+          <div>
+            {brand && (
+              <Link href={`/products?brands=${brand.slug}`} className="text-muted hover:text-ink hover:underline">
+                {brand.name}
+              </Link>
+            )}
+            <h1 className="display mt-1 text-4xl">{productName}</h1>
+            {product.rating > 0 && (
+              <a href="#reviews" className="mt-2 inline-block hover:underline">
+                <Rating value={product.rating} />
+              </a>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <ProductPrice product={product} size="large" />
+            <DiscountTag product={product} />
+          </div>
+          <ProductActions product={product} />
+          <BuyingFacts category={category} seller={seller} />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <ShareLinks path={`/products/${slug}`} />
+            <ReportProduct productSlug={slug} />
+          </div>
+        </section>
+
+        <div className="space-y-14">
+          <section>
+            <h2 className="display mb-3 text-3xl">About this product</h2>
+            <p className="max-w-[65ch] text-lg leading-relaxed whitespace-pre-line">{product.description}</p>
+          </section>
+          <div id="reviews" className="scroll-mt-24">
+            <ProductReviews productSlug={slug} />
           </div>
         </div>
       </div>
-      <div className="shell mt-14 space-y-16">
-        <ProductReviews productSlug={slug} />
+      <div className="mt-20">
         <RelatedProducts categorySlug={product.catSlug} currentSlug={slug} />
       </div>
-    </>
-  );
-}
-
-function Detail({ name, value, href }: { name: string; value: string; href: string }) {
-  return (
-    <div className="flex gap-2">
-      <dt>{name}:</dt>
-      <dd>
-        <Link href={href} className="text-ink hover:underline">
-          {value}
-        </Link>
-      </dd>
     </div>
   );
 }

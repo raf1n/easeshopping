@@ -15,7 +15,7 @@ export function ShopHeader({ seller }: { seller: PublicSeller }) {
   ].filter(({ text }) => text);
 
   return (
-    <header className="relative mb-8 overflow-hidden bg-cream p-8">
+    <header className="relative mb-8 overflow-hidden bg-surface p-8">
       {shop?.shopCover && (
         <>
           <Picture src={shop.shopCover} alt="" fill sizes="1216px" className="object-cover" />

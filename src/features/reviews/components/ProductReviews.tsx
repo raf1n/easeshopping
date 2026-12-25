@@ -16,14 +16,14 @@ export function ProductReviews({ productSlug }: { productSlug: string }) {
 
   return (
     <section>
-      <h2 className="mb-6 text-2xl font-semibold">Reviews{reviews.data ? ` (${reviews.data.total})` : ''}</h2>
+      <h2 className="display mb-6 text-3xl">Reviews{reviews.data?.total ? ` (${reviews.data.total})` : ''}</h2>
       <Query of={reviews}>
         {({ items, total }) => (
           <>
-            {items.length === 0 && <p className="bg-white p-6 text-muted">No reviews yet.</p>}
-            <ul className="space-y-3">
+            {items.length === 0 && <p className="text-lg text-muted">No reviews yet</p>}
+            <ul className="divide-y divide-line">
               {items.map(({ slug, user, name, rating, message, createdAt }) => (
-                <li key={slug} className="bg-white p-6">
+                <li key={slug} className="py-6 first:pt-0">
                   <div className="mb-3 flex items-center gap-3">
                     <span className="relative size-11 overflow-hidden rounded-full">
                       <Picture src={user.avatar} alt="" fill sizes="44px" className="object-cover" />
@@ -36,7 +36,7 @@ export function ProductReviews({ productSlug }: { productSlug: string }) {
                       <Stars rating={rating} />
                     </span>
                   </div>
-                  <p className="text-[15px] leading-7 break-words text-muted">{message}</p>
+                  <p className="max-w-[65ch] leading-relaxed break-words">{message}</p>
                 </li>
               ))}
             </ul>

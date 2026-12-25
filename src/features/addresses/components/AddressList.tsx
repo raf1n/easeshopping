@@ -44,7 +44,7 @@ export function AddressList({ user, title, renderChoice }: AddressListProps) {
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2">
               {items.map((address) => (
-                <li key={address.slug} className="relative border border-line bg-white p-5 has-checked:border-brand has-checked:bg-cream">
+                <li key={address.slug} className="relative border border-line bg-white p-5 has-checked:border-brand has-checked:bg-surface">
                   {renderChoice?.(address)}
                   <address className="space-y-1 pr-16 text-sm not-italic">
                     <p className="font-semibold">{address.name}</p>

@@ -25,11 +25,11 @@ export function Modal({ title, onClose, children }: ModalProps) {
       aria-label={title}
       onCancel={onClose}
       onClick={(event) => event.target === dialog.current && onClose()}
-      className="m-auto w-[min(92vw,540px)] bg-white p-0 backdrop:bg-black/50"
+      className="m-auto w-[min(92vw,540px)] rounded-2xl bg-white p-0 backdrop:bg-black/50"
     >
       <div className="p-6">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold">{title}</h2>
+          <h2 className="display text-2xl">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="p-2">
             <MdClose size={20} />
           </button>

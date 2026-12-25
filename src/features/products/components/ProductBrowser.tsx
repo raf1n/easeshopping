@@ -23,8 +23,8 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
   const title = filters.search ? `Results for “${filters.search}”` : filters.highlight && HIGHLIGHTS[filters.highlight];
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[270px_1fr]">
-      <details className="bg-white lg:hidden">
+    <div className="grid items-start gap-8 lg:grid-cols-[230px_1fr] lg:gap-12">
+      <details className="rounded-xl border border-line lg:hidden">
         <summary className="p-4 font-semibold">Filters</summary>
         {panel}
       </details>
@@ -32,14 +32,14 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
         {panel}
       </aside>
       <section aria-label="Products">
-        {title && <h2 className="mb-4 text-xl font-semibold">{title}</h2>}
-        <div className="mb-6 flex items-center justify-between gap-4 bg-white p-4 text-sm">
+        {title && <h2 className="display mb-4 text-2xl">{title}</h2>}
+        <div className="mb-6 flex items-center justify-between gap-4">
           <p aria-live="polite">{request.data ? `${request.data.total} products` : 'Loading products'}</p>
           <select
             aria-label="Sort by"
             value={filters.sort}
             onChange={(event) => onChange({ sort: event.target.value as Sort })}
-            className="border border-line px-3 py-2"
+            className="h-11 rounded-lg border border-line bg-white px-3"
           >
             {Object.entries(SORTS).map(([value, { label }]) => (
               <option key={value} value={value}>

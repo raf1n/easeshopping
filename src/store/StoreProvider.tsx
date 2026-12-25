@@ -8,6 +8,8 @@ import { makeStore } from './store';
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [store] = useState(makeStore);
+  // Parts of a page that wake up later must still match the server's HTML, even when data has arrived by then.
+  const [serverState] = useState(() => store.getState());
 
   useEffect(() => {
     const loadSession = () => store.dispatch(sessionLoaded(readSession()));
@@ -20,5 +22,5 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('storage', followOtherTabs);
   }, [store]);
 
-  return <Provider store={store}>{children}</Provider>;
+  return <Provider store={store} serverState={serverState}>{children}</Provider>;
 }

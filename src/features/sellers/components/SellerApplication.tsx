@@ -35,7 +35,7 @@ function Application({ user }: { user: SessionUser }) {
         return (
           <>
             {current?.status === 'rejected' && (
-              <p role="status" className="mb-6 bg-cream p-5">
+              <p role="status" className="mb-6 bg-surface p-5">
                 We could not accept your last application. You can change it and apply again.
               </p>
             )}
