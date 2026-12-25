@@ -18,6 +18,9 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Makes each page on its first visit, then keeps it. Without this, every visit makes it again. */
+export const generateStaticParams = () => [];
+
 async function loadProduct({ params }: ProductPageProps): Promise<Product> {
   const product = await fetchFromApi<Product>(`/products/${(await params).slug}`, 30);
   return product ?? notFound();
