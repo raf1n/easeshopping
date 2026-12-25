@@ -1,0 +1,73 @@
+'use client';
+
+import { Button } from '@/components/ui/Button';
+import { Pagination } from '@/components/ui/Pagination';
+import { Query } from '@/components/ui/Query';
+import { Empty } from '@/components/ui/Status';
+import { PAGE_SIZE } from '@/lib/config';
+import type { Page, Product } from '@/types/api';
+import { HIGHLIGHTS, SORTS, type ProductFilters, type Sort } from '../productFilters';
+import { FilterPanel } from './FilterPanel';
+import { ProductGrid } from './ProductGrid';
+
+interface ProductBrowserProps {
+  request: { data?: Page<Product>; error?: unknown; isFetching: boolean; refetch: () => unknown };
+  filters: ProductFilters;
+  onChange: (change: Partial<ProductFilters>) => void;
+  onClear: () => void;
+}
+
+/** A filterable list of products. Used for the whole shop and for one seller. */
+export function ProductBrowser({ request, filters, onChange, onClear }: ProductBrowserProps) {
+  const panel = <FilterPanel filters={filters} onChange={onChange} onClear={onClear} />;
+  const title = filters.search ? `Results for “${filters.search}”` : filters.highlight && HIGHLIGHTS[filters.highlight];
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[270px_1fr]">
+      <details className="bg-white lg:hidden">
+        <summary className="p-4 font-semibold">Filters</summary>
+        {panel}
+      </details>
+      <aside aria-label="Filters" className="hidden lg:block">
+        {panel}
+      </aside>
+      <section aria-label="Products">
+        {title && <h2 className="mb-4 text-xl font-semibold">{title}</h2>}
+        <div className="mb-6 flex items-center justify-between gap-4 bg-white p-4 text-sm">
+          <p aria-live="polite">{request.data ? `${request.data.total} products` : 'Loading products'}</p>
+          <select
+            aria-label="Sort by"
+            value={filters.sort}
+            onChange={(event) => onChange({ sort: event.target.value as Sort })}
+            className="border border-line px-3 py-2"
+          >
+            {Object.entries(SORTS).map(([value, { label }]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Query of={request}>
+          {({ items, total }) =>
+            items.length === 0 ? (
+              <Empty title="No products match these filters">
+                <Button onClick={onClear}>Clear filters</Button>
+              </Empty>
+            ) : (
+              <>
+                <ProductGrid products={items} columns={3} />
+                <Pagination
+                  page={filters.page}
+                  pageSize={PAGE_SIZE}
+                  total={total}
+                  onChange={(page) => onChange({ page })}
+                />
+              </>
+            )
+          }
+        </Query>
+      </section>
+    </div>
+  );
+}

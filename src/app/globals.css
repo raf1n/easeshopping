@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --color-brand: #ffbb38;
+  --color-ink: #222222;
+  --color-muted: #6b6b6b;
+  --color-line: #e8e8e8;
+  --color-danger: #d91f25;
+  --color-surface: #f8f8f8;
+  --color-cream: #fffaef;
+  --shadow-card: 0 15px 64px 0 rgb(0 0 0 / 0.05);
+  --shadow-menu: 0 15px 50px 0 rgb(0 0 0 / 0.14);
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-[1216px] px-4 md:px-6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
