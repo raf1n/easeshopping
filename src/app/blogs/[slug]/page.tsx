@@ -13,6 +13,9 @@ interface BlogPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Makes each page on its first visit, then keeps it. Without this, every visit makes it again. */
+export const generateStaticParams = () => [];
+
 async function loadBlog({ params }: BlogPageProps): Promise<Blog> {
   return (await fetchFromApi<Blog>(`/blogs/${(await params).slug}`)) ?? notFound();
 }

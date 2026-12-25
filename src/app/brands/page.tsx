@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { connection } from 'next/server';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Picture } from '@/components/ui/Picture';
 import { fetchFromApi } from '@/lib/serverApi';
@@ -9,7 +8,6 @@ import type { Brand } from '@/types/api';
 export const metadata: Metadata = { title: 'Brands' };
 
 export default async function BrandsPage() {
-  await connection();
   const brands = (await fetchFromApi<Brand[]>('/brands/allbrands')) ?? [];
 
   return (

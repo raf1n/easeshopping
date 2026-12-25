@@ -1,4 +1,3 @@
-import { connection } from 'next/server';
 import { Breadcrumbs, PageHeader } from '@/components/ui/PageHeader';
 import { Picture } from '@/components/ui/Picture';
 import { Empty } from '@/components/ui/Status';
@@ -11,7 +10,6 @@ import { pageMetadata } from '@/lib/pageMetadata';
 export const generateMetadata = () => pageMetadata('Flash Sale', { title: 'Flash sale' });
 
 export default async function FlashSalePage() {
-  await connection();
   const [home, sales] = await Promise.all([
     fetchFromApi<HomePage>('/home'),
     fetchFromApi<FlashSale[]>('/flash-sale/user'),

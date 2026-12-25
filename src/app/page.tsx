@@ -1,4 +1,3 @@
-import { connection } from 'next/server';
 import { AdBanner } from '@/features/home/components/AdBanner';
 import { CategoryTiles } from '@/features/home/components/CategoryTiles';
 import { FlashSaleSection } from '@/features/home/components/FlashSaleSection';
@@ -22,8 +21,6 @@ const NO_PRODUCTS: ShopProducts = {
 export const generateMetadata = () => pageMetadata('Home', {});
 
 export default async function Home() {
-  // The page is made on request, so that a build does not need a running API.
-  await connection();
   const [home, products, flashSales] = await Promise.all([
     fetchFromApi<HomePage>('/home'),
     fetchFromApi<ShopProducts>('/products'),

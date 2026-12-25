@@ -12,6 +12,9 @@ interface SellerPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Makes each page on its first visit, then keeps it. Without this, every visit makes it again. */
+export const generateStaticParams = () => [];
+
 async function loadSeller({ params }: SellerPageProps): Promise<PublicSeller> {
   const page = await fetchFromApi<ShopPage>(`/products/filter-by-shop/${(await params).slug}?limit=1`);
   return page?.sellerData ?? notFound();
