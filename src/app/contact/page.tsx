@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import { ButtonLink } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SUPPORT_EMAIL } from '@/lib/config';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = { title: 'Contact' };
+export const generateMetadata = () => pageMetadata('Contact Us', { title: 'Contact' });
 
 export default function ContactPage() {
   return (

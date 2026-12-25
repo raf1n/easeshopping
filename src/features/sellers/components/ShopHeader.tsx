@@ -1,7 +1,8 @@
-import { FiClock, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiClock, FiExternalLink, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { Picture } from '@/components/ui/Picture';
 import { Stars } from '@/components/ui/Stars';
 import type { PublicSeller } from '@/types/api';
+import { socialLinks } from '../socialLinks';
 
 export function ShopHeader({ seller }: { seller: PublicSeller }) {
   const { shop, fullName, email, phone } = seller;
@@ -34,6 +35,14 @@ export function ShopHeader({ seller }: { seller: PublicSeller }) {
           {details.map(({ Icon, text }) => (
             <li key={text} className="flex items-center gap-3">
               <Icon aria-hidden /> {text}
+            </li>
+          ))}
+          {socialLinks(shop?.social).map(({ name, url }) => (
+            <li key={url} className="flex items-center gap-3">
+              <FiExternalLink aria-hidden />
+              <a href={url} target="_blank" rel="noopener noreferrer nofollow" className="hover:underline">
+                {name}
+              </a>
             </li>
           ))}
         </ul>

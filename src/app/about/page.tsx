@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import { ButtonLink } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ServicePromises } from '@/features/home/components/ServicePromises';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = { title: 'About us' };
+export const generateMetadata = () => pageMetadata('About Us', { title: 'About us' });
 
 export default function AboutPage() {
   return (

@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Loading } from '@/components/ui/Status';
 import { BlogList } from '@/features/blogs/components/BlogList';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = { title: 'Blog' };
+export const generateMetadata = () => pageMetadata('Blog', { title: 'Blog' });
 
 export default function BlogsPage() {
   return (

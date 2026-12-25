@@ -6,6 +6,7 @@ import { CategoryTiles } from '@/features/home/components/CategoryTiles';
 import { HeroSlider } from '@/features/home/components/HeroSlider';
 import { ProductSection } from '@/features/home/components/ProductSection';
 import { ServicePromises } from '@/features/home/components/ServicePromises';
+import { pageMetadata } from '@/lib/pageMetadata';
 import { fetchFromApi } from '@/lib/serverApi';
 import type { HomePage, ShopProducts } from '@/types/api';
 
@@ -16,6 +17,8 @@ const NO_PRODUCTS: ShopProducts = {
   bestProducts: [],
   newProducts: [],
 };
+
+export const generateMetadata = () => pageMetadata('Home', {});
 
 export default async function Home() {
   // The page is made on request, so that a build does not need a running API.

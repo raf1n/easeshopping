@@ -70,9 +70,8 @@ function ApplicationForm({ user }: { user: SessionUser }) {
             label="Email for the shop"
             name="email"
             type="email"
-            defaultValue={user.email}
             autoComplete="email"
-            hint="Customers see this address"
+            hint={`Customers see this address. It becomes your seller login, so it cannot be ${user.email}`}
             required
           />
         </div>

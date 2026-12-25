@@ -31,6 +31,7 @@ export type PublicSeller = Schemas['PublicSeller'];
 export type ReviewWithProduct = Schemas['ReviewWithProduct'];
 export type SellerApplication = Schemas['SellerApplication'];
 export type SellerApplicationInput = Schemas['ApplyAsSellerDto'];
+export type Seo = Schemas['Seo'];
 export type ShopPage = Schemas['ShopPage'];
 export type ShopProducts = Schemas['ShopProducts'];
 export type SiteData = Schemas['SiteData'];

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Empty } from '@/components/ui/Status';
@@ -6,8 +5,9 @@ import { FlashSaleBanner } from '@/features/flash-sale/components/FlashSaleBanne
 import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { fetchFromApi } from '@/lib/serverApi';
 import type { FlashSale, HomePage } from '@/types/api';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = { title: 'Flash sale' };
+export const generateMetadata = () => pageMetadata('Flash Sale', { title: 'Flash sale' });
 
 export default async function FlashSalePage() {
   await connection();
