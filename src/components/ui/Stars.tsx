@@ -26,7 +26,7 @@ export function Rating({ value }: { value: number }) {
 export function StarsInput({ name }: { name: string }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-[13px] text-muted">Your rating *</legend>
+      <legend className="mb-2 text-sm text-muted">Your rating *</legend>
       <div className="flex flex-row-reverse justify-end text-line">
         {[5, 4, 3, 2, 1].map((star) => (
           <label

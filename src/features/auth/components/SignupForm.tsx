@@ -22,8 +22,8 @@ export function SignupForm() {
 
   if (sentTo) {
     return (
-      <div role="status" className="space-y-4 text-center">
-        <p className="leading-7">
+      <div role="status" className="space-y-4 text-lg">
+        <p>
           We sent a link to <strong>{sentTo}</strong>. Open it to confirm your email address, and then log in.
         </p>
         <ResendVerification email={sentTo} />
@@ -36,8 +36,8 @@ export function SignupForm() {
       <TextField label="Name" name="fullName" autoComplete="name" maxLength={100} required />
       <TextField label="Email" name="email" type="email" autoComplete="email" required />
       <NewPasswordField />
-      <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" required className="mt-0.5 size-4 accent-ink" />
+      <label className="flex items-start gap-3">
+        <input type="checkbox" required className="mt-1 size-4 accent-ink" />
         <span>
           I agree to the{' '}
           <Link href="/terms" className="underline">
@@ -48,9 +48,9 @@ export function SignupForm() {
       <Button type="submit" disabled={isLoading} className="h-12 w-full">
         Create account
       </Button>
-      <p className="text-center text-sm">
+      <p className="text-muted">
         Already have an account?{' '}
-        <Link href="/login" className="font-semibold hover:underline">
+        <Link href="/login" className="font-semibold text-ink hover:underline">
           Log in
         </Link>
       </p>

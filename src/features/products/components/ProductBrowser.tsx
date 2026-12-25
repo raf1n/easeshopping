@@ -5,6 +5,7 @@ import { Pagination } from '@/components/ui/Pagination';
 import { Query } from '@/components/ui/Query';
 import { Empty } from '@/components/ui/Status';
 import { PAGE_SIZE } from '@/lib/config';
+import { countProducts } from '@/lib/format';
 import type { Page, Product } from '@/types/api';
 import { HIGHLIGHTS, SORTS, type ProductFilters, type Sort } from '../productFilters';
 import { FilterPanel } from './FilterPanel';
@@ -34,7 +35,7 @@ export function ProductBrowser({ request, filters, onChange, onClear }: ProductB
       <section aria-label="Products">
         {title && <h2 className="display mb-4 text-2xl">{title}</h2>}
         <div className="mb-6 flex items-center justify-between gap-4">
-          <p aria-live="polite">{request.data ? `${request.data.total} products` : 'Loading products'}</p>
+          <p aria-live="polite">{request.data ? countProducts(request.data.total) : 'Loading products'}</p>
           <select
             aria-label="Sort by"
             value={filters.sort}

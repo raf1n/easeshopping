@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { Query } from '@/components/ui/Query';
 import { Empty } from '@/components/ui/Status';
-import { formatDate, formatMoney } from '@/lib/format';
+import { countProducts, formatDate, formatMoney } from '@/lib/format';
 import { useGetOrdersQuery } from '../ordersApi';
 import { OrderStatusBadge } from './OrderStatusBadge';
 
@@ -25,19 +25,19 @@ export function OrderList({ userSlug }: { userSlug: string }) {
           </Empty>
         ) : (
           <>
-            <ul className="divide-y divide-line border border-line">
+            <ul className="divide-y divide-line border-y border-line">
               {items.map((order) => (
-                <li key={order.slug} className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 text-sm">
-                  <div className="min-w-44 flex-1">
+                <li key={order.slug} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
+                  <div className="w-full sm:w-auto sm:flex-1">
                     <Link href={`/account/orders/${order.slug}`} className="font-semibold break-all hover:underline">
                       {order.slug}
                     </Link>
                     <p className="text-muted">
-                      {formatDate(order.createdAt)}, {order.productList.length} products
+                      {formatDate(order.createdAt)}, {countProducts(order.productList.length)}
                     </p>
                   </div>
                   <OrderStatusBadge status={order.orderStatus} />
-                  <span className="w-24 text-right font-semibold">{formatMoney(order.total)}</span>
+                  <span className="display ml-auto w-28 text-right text-xl tabular-nums">{formatMoney(order.total)}</span>
                 </li>
               ))}
             </ul>

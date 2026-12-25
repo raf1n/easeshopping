@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { FiHeart } from 'react-icons/fi';
 import { useWishlist } from '@/features/wishlist/useWishlist';
+import { countProducts } from '@/lib/format';
 import { BrowseMenu } from './BrowseMenu';
 import { CartMenu } from './CartMenu';
 import { CountBadge } from './CountBadge';
@@ -34,7 +35,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-5 lg:ml-0">
           <Link
             href="/wishlist"
-            aria-label={`Wishlist, ${wishlist.items.length} products`}
+            aria-label={`Wishlist, ${countProducts(wishlist.items.length)}`}
             className="relative hidden py-2 sm:block"
           >
             <FiHeart size={22} aria-hidden />

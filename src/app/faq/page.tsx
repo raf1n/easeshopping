@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FiPlus } from 'react-icons/fi';
 import { ButtonLink } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 
@@ -18,15 +19,18 @@ export default function FaqPage() {
     <>
       <PageHeader title="Questions and answers" />
       <div className="shell">
-        <div className="mx-auto max-w-3xl space-y-3">
+        <div className="max-w-3xl">
           {QUESTIONS.map(({ question, answer }) => (
-            <details key={question} className="bg-white">
-              <summary className="p-5 font-medium">{question}</summary>
-              <p className="px-5 pb-5 leading-7 text-muted">{answer}</p>
+            <details key={question} className="group border-t border-line">
+              <summary className="flex list-none items-center justify-between gap-6 py-5 text-xl font-medium [&::-webkit-details-marker]:hidden">
+                {question}
+                <FiPlus aria-hidden className="shrink-0 transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="max-w-[65ch] pb-6 text-lg leading-relaxed text-muted">{answer}</p>
             </details>
           ))}
-          <p className="pt-6 text-center">
-            <ButtonLink href="/contact">Ask something else</ButtonLink>
+          <p className="border-t border-line pt-8">
+            <ButtonLink href="/contact" variant="outline">Ask something else</ButtonLink>
           </p>
         </div>
       </div>

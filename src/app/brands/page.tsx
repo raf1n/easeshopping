@@ -15,14 +15,18 @@ export default async function BrandsPage() {
   return (
     <>
       <PageHeader title="Brands" />
-      <ul className="shell grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+      <ul className="shell grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
         {brands.map(({ slug, name, logo }) => (
           <li key={slug}>
-            <Link href={`/products?brands=${slug}`} className="block bg-white p-5 text-center text-sm font-medium hover:underline">
-              <span className="relative mb-3 block aspect-3/2">
-                <Picture src={logo} alt="" fill sizes="180px" className="object-contain" />
-              </span>
-              {name}
+            <Link
+              href={`/products?brands=${slug}`}
+              className="relative grid aspect-3/2 place-items-center rounded-xl bg-surface p-6 transition-colors hover:bg-line"
+            >
+              {logo ? (
+                <Picture src={logo} alt={name} fill sizes="280px" className="object-contain p-8 mix-blend-multiply" />
+              ) : (
+                <span className="display text-3xl">{name}</span>
+              )}
             </Link>
           </li>
         ))}

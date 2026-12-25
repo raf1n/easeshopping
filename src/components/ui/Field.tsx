@@ -16,7 +16,7 @@ function Labelled({ id, label, hint, required, children }: FieldProps & { id: st
         {required && <span aria-hidden> *</span>}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
     </div>
   );
 }

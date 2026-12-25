@@ -24,17 +24,17 @@ export function MyReviews({ userSlug }: { userSlug: string }) {
           </Empty>
         ) : (
           <>
-            <ul className="space-y-4">
+            <ul className="divide-y divide-line border-y border-line">
               {items.map(({ slug, reviewProducts, rating, message, createdAt, status }) => (
-                <li key={slug} className="space-y-2 bg-surface p-5 text-sm">
+                <li key={slug} className="space-y-2 py-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link href={`/products/${reviewProducts.slug}`} className="font-semibold hover:underline">
                       {reviewProducts.productName}
                     </Link>
                     <Stars rating={rating} />
                   </div>
-                  <p className="leading-6 break-words">{message}</p>
-                  <p className="text-xs text-muted">
+                  <p className="max-w-[65ch] break-words">{message}</p>
+                  <p className="text-sm text-muted">
                     {formatDate(createdAt)}
                     {status === 'inactive' && ', not shown in the shop'}
                   </p>

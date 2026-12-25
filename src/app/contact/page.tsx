@@ -10,18 +10,18 @@ export default function ContactPage() {
     <>
       <PageHeader title="Contact" />
       <div className="shell">
-        <div className="mx-auto flex max-w-xl flex-col items-center gap-5 bg-white p-10 text-center">
-          <h2 className="text-xl font-semibold">How can we help?</h2>
-          <p className="leading-7 text-muted">
+        <div className="flex max-w-xl flex-col items-start gap-5">
+          <h2 className="display text-2xl">How can we help?</h2>
+          <p className="text-lg leading-relaxed text-muted">
             Many answers are on the questions page. For an order, please have its number ready. You find it in your
             account.
           </p>
           {SUPPORT_EMAIL && (
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-xl font-semibold underline underline-offset-4">
               {SUPPORT_EMAIL}
             </a>
           )}
-          <ButtonLink href="/faq">Questions and answers</ButtonLink>
+          <ButtonLink href="/faq" variant="dark">Questions and answers</ButtonLink>
         </div>
       </div>
     </>

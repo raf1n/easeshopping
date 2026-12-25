@@ -11,14 +11,14 @@ export function FixedText({ title, sections }: { title: string; sections: TextSe
     <>
       <PageHeader title={title} />
       <div className="shell">
-        <div className="mx-auto max-w-3xl space-y-8 bg-white p-6 md:p-10">
+        <dl className="divide-y divide-line border-t border-line">
           {sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="mb-2 text-lg font-semibold">{section.title}</h2>
-              <p className="leading-7 text-muted">{section.text}</p>
-            </section>
+            <div key={section.title} className="grid gap-x-10 gap-y-2 py-7 md:grid-cols-[280px_1fr]">
+              <dt className="display text-2xl">{section.title}</dt>
+              <dd className="max-w-[65ch] text-lg leading-relaxed">{section.text}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </>
   );

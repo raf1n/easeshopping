@@ -12,3 +12,5 @@ export function formatMoney(amount: number): string {
 }
 
 export const formatDate = (date: string) => day.format(new Date(date));
+
+export const countProducts = (count: number) => `${count} ${count === 1 ? 'product' : 'products'}`;

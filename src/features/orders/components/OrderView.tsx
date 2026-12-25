@@ -24,10 +24,10 @@ function Order({ order }: { order: OrderDetails }) {
     <article className="space-y-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold break-all">Order {order.slug}</h2>
-          <p className="text-sm text-muted">{formatDate(order.createdAt)}</p>
+          <h2 className="display text-2xl">Order from {formatDate(order.createdAt)}</h2>
+          <p className="break-all text-muted">Number: {order.slug}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-5">
           <OrderStatusBadge status={order.orderStatus} />
           <Button variant="outline" onClick={() => window.print()} className="print:hidden">
             Print
@@ -35,24 +35,24 @@ function Order({ order }: { order: OrderDetails }) {
         </div>
       </header>
 
-      <div className="grid gap-6 text-sm sm:grid-cols-2">
-        <section className="bg-surface p-5">
+      <div className="grid gap-6 rounded-2xl bg-surface p-6 sm:grid-cols-2">
+        <section>
           <h3 className="mb-2 font-semibold">Delivery address</h3>
           <p>{address.address}</p>
           <p>{[address.city, address.state, address.country].filter(Boolean).join(', ')}</p>
         </section>
-        <section className="bg-surface p-5">
+        <section>
           <h3 className="mb-2 font-semibold">Payment</h3>
           <p>{PAYMENT_METHOD_LABELS[order.paymentMethod]}</p>
           <p>{order.paymentStatus === 'success' ? 'Paid' : 'Not paid yet'}</p>
         </section>
       </div>
 
-      <ul className="divide-y divide-line border border-line">
+      <ul className="divide-y divide-line border-y border-line">
         {order.productList.map((product) => (
-          <li key={product.slug} className="flex flex-wrap items-center gap-4 p-4 text-sm">
-            <span className="relative size-16 shrink-0">
-              <Picture src={product.imageURL?.[0]} alt="" fill sizes="64px" className="object-contain" />
+          <li key={product.slug} className="flex flex-wrap items-center gap-4 py-5">
+            <span className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-surface">
+              <Picture src={product.imageURL?.[0]} alt="" fill sizes="80px" className="object-contain mix-blend-multiply" />
             </span>
             <div className="min-w-40 flex-1">
               <Link href={`/products/${product.slug}`} className="font-medium hover:underline">
@@ -71,7 +71,7 @@ function Order({ order }: { order: OrderDetails }) {
         ))}
       </ul>
 
-      <dl className="ml-auto max-w-xs space-y-2 text-sm">
+      <dl className="ml-auto max-w-xs space-y-2 tabular-nums">
         <Row name="Subtotal" value={formatMoney(order.subTotal)} />
         {order.discount > 0 && <Row name="Discount" value={formatMoney(-order.discount)} />}
         <Row name="Delivery" value={formatMoney(order.shippingCost)} />
@@ -85,7 +85,7 @@ function Order({ order }: { order: OrderDetails }) {
 
 function Row({ name, value }: { name: string; value: string }) {
   return (
-    <div className="flex justify-between last:text-lg last:font-semibold">
+    <div className="flex justify-between last:border-t last:border-line last:pt-3 last:text-xl last:font-semibold">
       <dt>{name}</dt>
       <dd>{value}</dd>
     </div>

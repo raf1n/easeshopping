@@ -33,7 +33,7 @@ export function CouponForm({ coupon, subTotal, onChange }: CouponFormProps) {
 
   if (coupon) {
     return (
-      <p className="flex items-center justify-between bg-surface px-4 py-3 text-sm">
+      <p className="flex items-center justify-between rounded-lg bg-white px-4 py-3">
         Coupon {coupon.code}
         <button type="button" onClick={() => onChange(null)} className="font-semibold underline">
           Remove
@@ -44,7 +44,7 @@ export function CouponForm({ coupon, subTotal, onChange }: CouponFormProps) {
 
   return (
     <div>
-      <div className="flex">
+      <div className="flex gap-2">
         <input
           aria-label="Coupon code"
           placeholder="Coupon code"
@@ -55,7 +55,7 @@ export function CouponForm({ coupon, subTotal, onChange }: CouponFormProps) {
             event.preventDefault();
             apply();
           }}
-          className="h-11 min-w-0 flex-1 border border-line px-4 text-sm"
+          className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-white px-4"
         />
         <Button onClick={apply} disabled={isFetching}>
           Apply

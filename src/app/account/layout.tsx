@@ -11,9 +11,9 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
       <div className="print:hidden">
         <Breadcrumbs current="Your account" />
       </div>
-      <div className="bg-white p-5 md:p-10">
-        <h1 className="mb-8 text-2xl font-bold print:hidden">Your account</h1>
-        <div className="gap-10 max-xl:space-y-8 xl:flex">
+      <div>
+        <h1 className="display mb-8 text-4xl md:text-5xl print:hidden">Your account</h1>
+        <div className="gap-14 max-lg:space-y-8 lg:flex">
           <AccountNav />
           <div className="min-w-0 flex-1">{children}</div>
         </div>

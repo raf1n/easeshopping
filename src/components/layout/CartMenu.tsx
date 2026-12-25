@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { orderTotals, unitPrice } from '@/features/cart/cartTotals';
 import { useCart } from '@/features/cart/useCart';
-import { formatMoney } from '@/lib/format';
+import { countProducts, formatMoney } from '@/lib/format';
 import { CountBadge } from './CountBadge';
 import { Dropdown } from './Dropdown';
 
@@ -15,7 +15,7 @@ export function CartMenu() {
 
   return (
     <Dropdown
-      label={`Cart, ${items.length} products`}
+      label={`Cart, ${countProducts(items.length)}`}
       trigger={
         <>
           <FiShoppingCart size={22} aria-hidden />
@@ -33,7 +33,7 @@ export function CartMenu() {
             {items.map((item) => (
               <li key={item.cartSlug} className="flex items-center gap-3 py-3">
                 <span className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-surface">
-                  <Picture src={item.imageURL[0]} alt="" fill sizes="64px" className="object-contain" />
+                  <Picture src={item.imageURL[0]} alt="" fill sizes="64px" className="object-contain mix-blend-multiply" />
                 </span>
                 <span className="min-w-0 flex-1 text-sm">
                   <Link href={`/products/${item.slug}`} className="line-clamp-2 font-semibold hover:underline">

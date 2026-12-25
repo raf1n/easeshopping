@@ -30,11 +30,11 @@ export function ImageField({ label, value, onChange }: ImageFieldProps) {
 
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-[13px] text-muted">
+      <label htmlFor={id} className="mb-2 block text-sm text-muted">
         {label}
       </label>
       <div className="flex items-center gap-4">
-        <span className="relative block size-20 shrink-0 overflow-hidden border border-line bg-white">
+        <span className="relative block size-20 shrink-0 overflow-hidden rounded-lg bg-surface">
           <Picture src={value} alt="" fill sizes="80px" className="object-cover" />
         </span>
         <div>
@@ -44,9 +44,9 @@ export function ImageField({ label, value, onChange }: ImageFieldProps) {
             accept="image/*"
             disabled={isUploading}
             onChange={(event) => upload(event.target.files?.[0])}
-            className="text-sm file:mr-3 file:cursor-pointer file:border-0 file:bg-ink file:px-4 file:py-2 file:text-white"
+            className="text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-ink file:px-4 file:py-2 file:text-white"
           />
-          <p aria-live="polite" className="mt-1 text-xs text-muted">
+          <p aria-live="polite" className="mt-1 text-sm text-muted">
             {isUploading ? 'Uploading…' : `Up to ${MAX_IMAGE_MB} MB`}
           </p>
         </div>

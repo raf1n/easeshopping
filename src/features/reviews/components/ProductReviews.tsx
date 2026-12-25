@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { Avatar } from '@/components/ui/Avatar';
 import { Pagination } from '@/components/ui/Pagination';
-import { Picture } from '@/components/ui/Picture';
 import { Query } from '@/components/ui/Query';
 import { Stars } from '@/components/ui/Stars';
 import { formatDate } from '@/lib/format';
@@ -25,12 +25,10 @@ export function ProductReviews({ productSlug }: { productSlug: string }) {
               {items.map(({ slug, user, name, rating, message, createdAt }) => (
                 <li key={slug} className="py-6 first:pt-0">
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="relative size-11 overflow-hidden rounded-full">
-                      <Picture src={user.avatar} alt="" fill sizes="44px" className="object-cover" />
-                    </span>
+                    <Avatar src={user.avatar} name={user.fullName || name} />
                     <div>
                       <p className="font-medium">{user.fullName || name}</p>
-                      <p className="text-xs text-muted">{formatDate(createdAt)}</p>
+                      <p className="text-sm text-muted">{formatDate(createdAt)}</p>
                     </div>
                     <span className="ml-auto">
                       <Stars rating={rating} />

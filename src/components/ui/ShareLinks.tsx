@@ -11,7 +11,7 @@ export function ShareLinks({ path }: { path: string }) {
   ];
 
   return (
-    <p className="flex items-center gap-4 text-[13px]">
+    <p className="flex items-center gap-4 text-sm">
       Share
       {links.map(({ name, href, Icon }) => (
         <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`} className="p-1 hover:text-muted">

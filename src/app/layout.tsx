@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main className="min-h-[60vh]">{children}</main>
           <Footer />
-          <Toaster />
+          <Toaster containerStyle={{ top: 84 }} toastOptions={{ style: { background: 'var(--color-ink)', color: 'white' } }} />
         </StoreProvider>
       </body>
     </html>
